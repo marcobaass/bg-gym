@@ -28,7 +28,7 @@ export function compareWithBestMoves(
  * journeyIndex: journey ends where move starts  → append
  * prependIndex: journey starts where move ends  → prepend
  */
-function normalizeUserMoves(userMoves: UserMove[]): number[][] {
+export function normalizeUserMoves(userMoves: UserMove[]): number[][] {
   // object to build the notation
   const journeys: { start: number; current: number; hit: boolean }[] = [];
 

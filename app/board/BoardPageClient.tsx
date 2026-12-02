@@ -17,7 +17,7 @@ import {
 } from "@/utils/move-utils";
 import { uiReducer, INITIAL_UI_STATE, diceFromRoll } from "@/utils/uiReducer";
 import { useState, useEffect, useReducer, useRef } from "react";
-import { compareWithBestMoves } from "@/utils/compareBestMoves-utils";
+import { compareWithBestMoves, normalizeBestMoves } from "@/utils/compareBestMoves-utils";
 import { pointsFromEquityDiff } from "@/utils/scoring-utils";
 import { shufflePositions } from "@/utils/userLibrary";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -75,6 +75,14 @@ export default function BoardPageClient() {
   const [isLoading, setIsLoading] = useState(true);
 
   const lastLoadedKeyRef = useRef<string | null>(null);
+
+  const [hoveredRank, setHoveredRank] = useState<number | null>(null)
+
+  const hoveredMove = current?.bestMoves.find((move) => move.rank === hoveredRank)
+  console.log("hoveredMove", hoveredMove)
+  const hoveredMovePairs = hoveredMove ? normalizeBestMoves([hoveredMove], userColor)[0].move : []
+  console.log(JSON.stringify(hoveredMovePairs));
+
 
   //User data from Supabase
   useEffect(() => {
@@ -376,6 +384,7 @@ export default function BoardPageClient() {
               (category) => category.id === searchParamsCategoryId,
             )?.visibility,
           )}
+          onHoverMove={setHoveredRank}
         />
       </aside>
 

@@ -62,7 +62,7 @@ function normalizeUserMoves(userMoves: UserMove[]): number[][] {
   return journeys.map((j) => [j.start, j.current]);
 }
 
-function normalizeBestMoves(
+export function normalizeBestMoves(
   bestMoves: BestMove[],
   userColor: Color,
 ): BestMove[] {

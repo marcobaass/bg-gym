@@ -1,5 +1,11 @@
 import { Position } from "@/types/board";
-import { calculateBoardDimensions, getCheckerY, getPointX } from "./boardUtils";
+import {
+  calculateBoardDimensions,
+  getCheckerY,
+  getPointX,
+  getBarY,
+} from "./boardUtils";
+import { BAR_POINT_BLACK, BAR_POINT_WHITE } from "@/utils/move-utils";
 
 type Props = {
   arrowPairs: number[][];
@@ -19,7 +25,7 @@ const ARROW_SHORTEN_BY = (ARROW_TIP_X - ARROW_REF_X) * MARKER_UNIT_PX;
 export default function MoveArrows({ arrowPairs, positionData }: Props) {
   if (!positionData) return null;
 
-  const { CHECKER_RADIUS } = calculateBoardDimensions();
+  const { CHECKER_RADIUS, BAR_CENTER_X } = calculateBoardDimensions();
   const ghosts = [];
   const arrows = [];
 
@@ -30,14 +36,25 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
     const from = pair[0];
     const to = pair[1];
 
-    if (from < 0) continue;
-
     //ghost checkers
     const alreadyDrawn = ghostsPerPoint[from] ?? 0;
 
-    const stackIndex = positionData.points[from].count + alreadyDrawn;
-    const cx = getPointX(from);
-    const cy = getCheckerY(from, stackIndex);
+    let cx: number;
+    let cy: number;
+
+    if (from === BAR_POINT_WHITE || from === BAR_POINT_BLACK) {
+      // ghost on the bar
+      const color = from === BAR_POINT_WHITE ? "White" : "Black";
+      const barCount =
+        color === "White" ? positionData.barWhite : positionData.barBlack;
+      cx = BAR_CENTER_X; // the constant from calculateBoardDimensions
+      cy = getBarY(color, barCount + alreadyDrawn);
+    } else {
+      // ghost on a point
+      const stackIndex = positionData.points[from].count + alreadyDrawn;
+      cx = getPointX(from);
+      cy = getCheckerY(from, stackIndex);
+    }
 
     ghosts.push(
       <circle

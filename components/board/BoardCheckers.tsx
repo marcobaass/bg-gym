@@ -1,7 +1,7 @@
 import { Position } from "@/types/board";
 import {
-  BOARD_CONFIG,
   calculateBoardDimensions,
+  getBarY,
   getCheckerY,
   getPointX,
 } from "./boardUtils";
@@ -13,10 +13,8 @@ import {
 import React, { useState } from "react";
 
 type CalculatedDimensions = ReturnType<typeof calculateBoardDimensions>;
-type BoardConfig = typeof BOARD_CONFIG;
 
 type Props = {
-  boardConfig: BoardConfig;
   positionData: Position | null;
   calculatedDimensions: CalculatedDimensions;
   selectedPoint: number | null; // Add this
@@ -27,7 +25,6 @@ type Props = {
 export default function BoardCheckers({
   positionData,
   calculatedDimensions,
-  boardConfig,
   selectedPoint,
   remainingDice,
   onCheckerClick,
@@ -36,19 +33,7 @@ export default function BoardCheckers({
 
   if (!positionData) return;
 
-  const {
-    BOARD_HEIGHT,
-    BAR_X_START_RELATIVE,
-    BAR_WIDTH,
-    CHECKER_RADIUS,
-    VERTICAL_SPACING,
-    STACK_OFFSET,
-    MAX_STACK,
-    CY_PADDING,
-  } = calculatedDimensions;
-
-  const FRAME_WIDTH = boardConfig.FRAME_WIDTH;
-  const FRAME_WIDTH_X = boardConfig.FRAME_WIDTH_X;
+  const { CHECKER_RADIUS, BAR_CENTER_X } = calculatedDimensions;
 
   const pointsData = positionData?.points;
   const barWhite = positionData?.barWhite;
@@ -114,28 +99,10 @@ export default function BoardCheckers({
     const isHovered = hoveredPoint === barPointIndex;
     const needsHighlight = isSelected || (isClickable && isHovered);
 
-    const cyBase = isWhite
-      ? FRAME_WIDTH + CHECKER_RADIUS + CY_PADDING
-      : BOARD_HEIGHT - CHECKER_RADIUS + FRAME_WIDTH - CY_PADDING;
-
     for (let i = 0; i < count; i++) {
-      const cx = FRAME_WIDTH_X + BAR_X_START_RELATIVE + BAR_WIDTH / 2;
-      const stackNumber = Math.floor(i / MAX_STACK);
-      const positionInStack = i % MAX_STACK;
+      const cx = BAR_CENTER_X;
 
-      const cyStackOffset = isWhite
-        ? stackNumber * STACK_OFFSET
-        : -stackNumber * STACK_OFFSET;
-
-      const cy = isWhite
-        ? cyBase +
-          VERTICAL_SPACING * positionInStack +
-          cyStackOffset +
-          CY_PADDING * i
-        : cyBase -
-          VERTICAL_SPACING * positionInStack +
-          cyStackOffset -
-          CY_PADDING * i;
+      const cy = getBarY(color, i);
 
       checkers.push(
         <circle

@@ -46,7 +46,6 @@ export default function BoardRenderer({
         <BoardCheckers
           positionData={positionData}
           calculatedDimensions={calculatedDimensions}
-          boardConfig={BOARD_CONFIG}
           selectedPoint={selectedPoint}
           remainingDice={remainingDice}
           onCheckerClick={onCheckerClick}

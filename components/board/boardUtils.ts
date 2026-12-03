@@ -1,3 +1,5 @@
+import { Color } from "@/types/board";
+
 export const BOARD_CONFIG = {
   VIEW_WIDTH: 1000,
   VIEW_HEIGHT: 800,
@@ -18,6 +20,8 @@ export function calculateBoardDimensions() {
   const STACK_OFFSET = CHECKER_RADIUS * 0.5;
   const MAX_STACK = 5;
   const CY_PADDING = 4;
+  const FRAME_WIDTH_X = BOARD_CONFIG.FRAME_WIDTH_X;
+  const BAR_CENTER_X = FRAME_WIDTH_X + BAR_X_START_RELATIVE + BAR_WIDTH / 2;
 
   return {
     BOARD_WIDTH,
@@ -31,6 +35,8 @@ export function calculateBoardDimensions() {
     STACK_OFFSET,
     MAX_STACK,
     CY_PADDING,
+    FRAME_WIDTH_X,
+    BAR_CENTER_X,
   };
 }
 
@@ -106,4 +112,37 @@ export function getCheckerY(pointIndex: number, stackIndex: number): number {
       CY_PADDING * stackIndex;
 
   return cy;
+}
+
+export function getBarY(color: Color, stackIndex: number): number {
+  const isWhite = color === "White";
+  const FRAME_WIDTH = BOARD_CONFIG.FRAME_WIDTH;
+  const {
+    CHECKER_RADIUS,
+    CY_PADDING,
+    BOARD_HEIGHT,
+    MAX_STACK,
+    STACK_OFFSET,
+    VERTICAL_SPACING,
+  } = calculateBoardDimensions();
+  const cyBase = isWhite
+    ? FRAME_WIDTH + CHECKER_RADIUS + CY_PADDING
+    : BOARD_HEIGHT - CHECKER_RADIUS + FRAME_WIDTH - CY_PADDING;
+
+  const stackNumber = Math.floor(stackIndex / MAX_STACK);
+  const positionInStack = stackIndex % MAX_STACK;
+
+  const cyStackOffset = isWhite
+    ? stackNumber * STACK_OFFSET
+    : -stackNumber * STACK_OFFSET;
+
+  return isWhite
+    ? cyBase +
+        VERTICAL_SPACING * positionInStack +
+        cyStackOffset +
+        CY_PADDING * stackIndex
+    : cyBase -
+        VERTICAL_SPACING * positionInStack +
+        cyStackOffset -
+        CY_PADDING * stackIndex;
 }

@@ -24,8 +24,8 @@ const ARROW_SHORTEN_BY = (ARROW_TIP_X - ARROW_REF_X) * MARKER_UNIT_PX;
 
 export default function MoveArrows({ arrowPairs, positionData }: Props) {
   if (!positionData) return null;
-
   const { CHECKER_RADIUS, BAR_CENTER_X } = calculateBoardDimensions();
+
   const ghosts = [];
   const arrows = [];
 
@@ -56,16 +56,18 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
       cy = getCheckerY(from, stackIndex);
     }
 
+    const isHitSpot = arrowPairs.some((otherPair) => otherPair[1] === from);
+
     ghosts.push(
       <circle
         key={`ghost-${from}-${alreadyDrawn}`}
         cx={cx}
         cy={cy}
-        r={CHECKER_RADIUS}
+        r={CHECKER_RADIUS - 2}
         fill="none"
-        stroke="white"
-        strokeWidth={2}
-        strokeDasharray="4 3"
+        stroke={isHitSpot ? "red" : "white"}
+        strokeWidth={4}
+        strokeDasharray="7 3"
       />,
     );
 
@@ -76,7 +78,10 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
 
     const arrivedSoFar = arrowsPerPoint[to] ?? 0;
 
-    const toStackIndex = positionData.points[to].count - 1 - arrivedSoFar;
+    const toStackIndex = Math.max(
+      positionData.points[to].count - 1 - arrivedSoFar,
+      0,
+    );
     const toX = getPointX(to);
     const toY = getCheckerY(to, toStackIndex);
 

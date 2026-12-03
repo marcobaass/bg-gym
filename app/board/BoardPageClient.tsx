@@ -18,7 +18,11 @@ import {
 } from "@/utils/move-utils";
 import { uiReducer, INITIAL_UI_STATE, diceFromRoll } from "@/utils/uiReducer";
 import { useState, useEffect, useReducer, useRef } from "react";
-import { compareWithBestMoves, normalizeBestMoves,  normalizeUserMoves} from "@/utils/compareBestMoves-utils";
+import {
+  compareWithBestMoves,
+  normalizeBestMoves,
+  normalizeUserMoves,
+} from "@/utils/compareBestMoves-utils";
 import { pointsFromEquityDiff } from "@/utils/scoring-utils";
 import { shufflePositions } from "@/utils/userLibrary";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -78,33 +82,34 @@ export default function BoardPageClient() {
   const lastLoadedKeyRef = useRef<string | null>(null);
 
   // Calculating previews for hovering moves in the results
-  const [hoveredRank, setHoveredRank] = useState<number | null>(null)
+  const [hoveredRank, setHoveredRank] = useState<number | null>(null);
 
-  const hoveredMove = current?.bestMoves.find((move) => move.rank === hoveredRank)
-  console.log("hoveredMove", hoveredMove)
-  const hoveredMovePairs = hoveredMove ? normalizeBestMoves([hoveredMove], userColor)[0].move : []
+  const hoveredMove = current?.bestMoves.find(
+    (move) => move.rank === hoveredRank,
+  );
+  console.log("hoveredMove", hoveredMove);
+  const hoveredMovePairs = hoveredMove
+    ? normalizeBestMoves([hoveredMove], userColor)[0].move
+    : [];
   console.log(JSON.stringify(hoveredMovePairs));
 
-  let previewPosition = hoveredMove ? current : null
+  let previewPosition = hoveredMove ? current : null;
   for (const pair of hoveredMovePairs) {
     if (previewPosition) {
-      previewPosition = applyMove(previewPosition, pair[0], pair[1])
+      previewPosition = applyMove(previewPosition, pair[0], pair[1]);
     }
   }
   console.log("preview", previewPosition);
 
-  let arrowPairs:number[][]
-  if(previewPosition) {
-    arrowPairs = hoveredMovePairs
-  } else if(isConfirmed) {
-    arrowPairs = normalizeUserMoves(ui.moves)
+  let arrowPairs: number[][];
+  if (previewPosition) {
+    arrowPairs = hoveredMovePairs;
+  } else if (isConfirmed) {
+    arrowPairs = normalizeUserMoves(ui.moves);
   } else {
-    arrowPairs = []
+    arrowPairs = [];
   }
   console.log("Arrowpairs", arrowPairs);
-
-
-
 
   //User data from Supabase
   useEffect(() => {
@@ -425,6 +430,7 @@ export default function BoardPageClient() {
             remainingDice={ui.remainingDice}
             onCheckerClick={handleCheckerClick}
             onDestinationClick={handleDestinationClick}
+            arrowPairs={arrowPairs}
           />
           {(current?.analysisType === "Cube" ||
             current?.analysisType === "Move") && (

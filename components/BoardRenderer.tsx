@@ -9,6 +9,7 @@ import BornOffCheckers from "./board/BornOffCheckers";
 import DoublingCube from "./board/DoublingCube";
 import DestinationIndicators from "./board/DestinationIndicators";
 import ScorePipUI from "./board/ScorePipUI";
+import MoveArrows from "./board/MoveArrows";
 
 type Props = {
   positionData: Position | null;
@@ -17,6 +18,7 @@ type Props = {
   onCheckerClick: (pointIndex: number) => void;
   onDestinationClick: (destinationPoint: number) => void;
   remainingDice: number[];
+  arrowPairs: number[][];
 };
 
 export default function BoardRenderer({
@@ -26,6 +28,7 @@ export default function BoardRenderer({
   remainingDice,
   onCheckerClick,
   onDestinationClick,
+  arrowPairs,
 }: Props) {
   if (!positionData) {
     return <div>No position data available</div>;
@@ -48,6 +51,7 @@ export default function BoardRenderer({
           remainingDice={remainingDice}
           onCheckerClick={onCheckerClick}
         />
+        <MoveArrows arrowPairs={arrowPairs} positionData={positionData} />
         <DestinationIndicators
           availableMoves={availableMoves}
           calculatedDimensions={calculatedDimensions}

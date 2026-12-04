@@ -13,7 +13,6 @@ export function compareWithBestMoves(
   const foundMatch = normalizedBestMoves.find((move) =>
     areMovesSame(normalizedUserMoves, move.move),
   );
-  console.log("match", foundMatch);
   return foundMatch;
 }
 
@@ -54,11 +53,6 @@ export function normalizeUserMoves(userMoves: UserMove[]): number[][] {
   }
 
   // Return as [start, end] pairs
-  console.log(
-    "start-end-pair",
-    journeys.map((j) => [j.start, j.current]),
-  );
-
   return journeys.map((j) => [j.start, j.current]);
 }
 
@@ -101,7 +95,6 @@ export function normalizeBestMoves(
       });
     });
   }
-  console.log("copyBestMoves", copyBestMoves);
   return copyBestMoves;
 }
 

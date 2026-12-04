@@ -21,7 +21,7 @@ type Props = {
   onMovePosition: (targetCategoryId: string) => void;
   onDeletePosition: () => void;
   canEditPosition: boolean;
-  onHoverMove: (hoveredRank: number | null) => void;
+  onPreviewMove: (hoveredRank: number | null) => void;
 };
 
 function getMistakeColor(equityDiff: number): string {
@@ -51,7 +51,7 @@ export default function ResultsSidePanel({
   onMovePosition,
   onDeletePosition,
   canEditPosition,
-  onHoverMove,
+  onPreviewMove,
 }: Props) {
   const currentPosition = positionData[currentPositionIndex];
   const bestEntry = currentPosition?.cubeActions.find(
@@ -189,9 +189,9 @@ export default function ResultsSidePanel({
                     return (
                       <li
                         key={bestMove.rank}
-                        onMouseEnter={() => onHoverMove(bestMove.rank)}
-                        onMouseLeave={() => onHoverMove(null)}
-                        onClick={() => onHoverMove(bestMove.rank)}
+                        onMouseEnter={() => onPreviewMove(bestMove.rank)}
+                        onMouseLeave={() => onPreviewMove(null)}
+                        onClick={() => onPreviewMove(bestMove.rank)}
                         className="flex gap-3 rounded-md p-0.5"
                         style={{
                           backgroundColor: isUserMove

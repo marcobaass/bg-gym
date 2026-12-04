@@ -87,11 +87,10 @@ export default function BoardPageClient() {
   const hoveredMove = current?.bestMoves.find(
     (move) => move.rank === hoveredRank,
   );
-  console.log("hoveredMove", hoveredMove);
+
   const hoveredMovePairs = hoveredMove
     ? normalizeBestMoves([hoveredMove], userColor)[0].move
     : [];
-  console.log(JSON.stringify(hoveredMovePairs));
 
   let previewPosition = hoveredMove ? current : null;
   for (const pair of hoveredMovePairs) {
@@ -99,7 +98,6 @@ export default function BoardPageClient() {
       previewPosition = applyMove(previewPosition, pair[0], pair[1]);
     }
   }
-  console.log("preview", previewPosition);
 
   let arrowPairs: number[][];
   if (previewPosition) {
@@ -109,7 +107,6 @@ export default function BoardPageClient() {
   } else {
     arrowPairs = [];
   }
-  console.log("Arrowpairs", arrowPairs);
 
   //User data from Supabase
   useEffect(() => {
@@ -414,7 +411,7 @@ export default function BoardPageClient() {
               (category) => category.id === searchParamsCategoryId,
             )?.visibility,
           )}
-          onHoverMove={setHoveredRank}
+          onPreviewMove={setHoveredRank}
         />
       </aside>
 

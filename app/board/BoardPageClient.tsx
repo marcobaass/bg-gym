@@ -187,6 +187,7 @@ export default function BoardPageClient() {
       Math.min(positionData.length - 1, currentPositionIndex + 1),
     );
     setIsConfirmed(false);
+    setHoveredRank(null);
   };
 
   const positionsPlayed = positionData.length;
@@ -195,6 +196,8 @@ export default function BoardPageClient() {
     setCubeDecision(null);
     setCubeOptions([]);
     setCubePoints(0);
+    setHoveredRank(null);
+
     const categorySession: CategorySession = {
       id: crypto.randomUUID(),
       categoryId: searchParamsCategoryId ?? "",

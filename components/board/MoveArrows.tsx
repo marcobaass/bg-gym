@@ -4,6 +4,7 @@ import {
   getCheckerY,
   getPointX,
   getBarY,
+  BOARD_CONFIG,
 } from "./boardUtils";
 import { BAR_POINT_BLACK, BAR_POINT_WHITE } from "@/utils/move-utils";
 
@@ -24,7 +25,16 @@ const ARROW_SHORTEN_BY = (ARROW_TIP_X - ARROW_REF_X) * MARKER_UNIT_PX;
 
 export default function MoveArrows({ arrowPairs, positionData }: Props) {
   if (!positionData) return null;
-  const { CHECKER_RADIUS, BAR_CENTER_X } = calculateBoardDimensions();
+  const {
+    CHECKER_RADIUS,
+    BAR_CENTER_X,
+    BOARD_WIDTH,
+    BOARD_HEIGHT,
+    FRAME_WIDTH_X,
+    CY_PADDING,
+  } = calculateBoardDimensions();
+
+  const { FRAME_WIDTH } = BOARD_CONFIG;
 
   const ghosts = [];
   const arrows = [];
@@ -74,16 +84,47 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
     ghostsPerPoint[from] = alreadyDrawn + 1;
 
     //arrows
-    if (to < 0 || to > 23) continue;
+    let toX: number;
+    let toY: number;
 
     const arrivedSoFar = arrowsPerPoint[to] ?? 0;
+    const totalArriving = arrowPairs.filter(
+      (otherPair) => otherPair[1] === to,
+    ).length;
 
-    const toStackIndex = Math.max(
-      positionData.points[to].count - 1 - arrivedSoFar,
-      0,
-    );
-    const toX = getPointX(to);
-    const toY = getCheckerY(to, toStackIndex);
+    // Top half, white bar (top) and black tray (24, top) stack downward
+    const fromGrowsDown = from >= 12 || from === BAR_POINT_WHITE;
+    const toGrowsDown = to >= 12;
+    const isSameDirection = fromGrowsDown === toGrowsDown;
+
+    const isBearingOff = to === -1 || to === 24;
+    if (isBearingOff) {
+      if (to === -1) {
+        const offIndex = positionData.whiteOff - totalArriving + arrivedSoFar;
+        const height = CHECKER_RADIUS * 0.75;
+        const rectY = BOARD_HEIGHT - CY_PADDING * offIndex - offIndex * height;
+        const rectX = BOARD_WIDTH + FRAME_WIDTH_X + CHECKER_RADIUS / 2;
+        toX = rectX + CHECKER_RADIUS;
+        toY = rectY + height / 2;
+      } else {
+        const offIndex = positionData.blackOff - totalArriving + arrivedSoFar;
+        const height = CHECKER_RADIUS * 0.75;
+        const rectY = FRAME_WIDTH + CY_PADDING * offIndex + offIndex * height;
+        const rectX = BOARD_WIDTH + FRAME_WIDTH_X + CHECKER_RADIUS / 2;
+        toX = rectX + CHECKER_RADIUS;
+        toY = rectY + height / 2;
+      }
+    } else {
+      const toStackIndex = Math.max(
+        isSameDirection
+          ? positionData.points[to].count - totalArriving + arrivedSoFar
+          : positionData.points[to].count - 1 - arrivedSoFar,
+        0,
+      );
+
+      toX = getPointX(to);
+      toY = getCheckerY(to, toStackIndex);
+    }
 
     // Shorten the line so the arrow tip lands exactly on the checker center
     const dx = toX - cx;

@@ -50,7 +50,6 @@ export default function BoardRenderer({
           remainingDice={remainingDice}
           onCheckerClick={onCheckerClick}
         />
-        <MoveArrows arrowPairs={arrowPairs} positionData={positionData} />
         <DestinationIndicators
           availableMoves={availableMoves}
           calculatedDimensions={calculatedDimensions}
@@ -70,6 +69,7 @@ export default function BoardRenderer({
           boardConfig={BOARD_CONFIG}
           calculatedDimensions={calculatedDimensions}
         />
+        <MoveArrows arrowPairs={arrowPairs} positionData={positionData} />
         <DoublingCube
           positionData={positionData}
           boardConfig={BOARD_CONFIG}

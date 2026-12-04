@@ -99,21 +99,22 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
 
     const isBearingOff = to === -1 || to === 24;
     if (isBearingOff) {
-      if (to === -1) {
-        const offIndex = positionData.whiteOff - totalArriving + arrivedSoFar;
-        const height = CHECKER_RADIUS * 0.75;
-        const rectY = BOARD_HEIGHT - CY_PADDING * offIndex - offIndex * height;
-        const rectX = BOARD_WIDTH + FRAME_WIDTH_X + CHECKER_RADIUS / 2;
-        toX = rectX + CHECKER_RADIUS;
-        toY = rectY + height / 2;
-      } else {
-        const offIndex = positionData.blackOff - totalArriving + arrivedSoFar;
-        const height = CHECKER_RADIUS * 0.75;
-        const rectY = FRAME_WIDTH + CY_PADDING * offIndex + offIndex * height;
-        const rectX = BOARD_WIDTH + FRAME_WIDTH_X + CHECKER_RADIUS / 2;
-        toX = rectX + CHECKER_RADIUS;
-        toY = rectY + height / 2;
-      }
+      const isWhiteOff = to === -1;
+      const offCount = isWhiteOff
+        ? positionData.whiteOff
+        : positionData.blackOff;
+      // Bear-off comes from the tray's side, so new checkers count upward
+      const offIndex = offCount - totalArriving + arrivedSoFar;
+
+      // Born-off checkers are flat rects, x/y is the top-left corner
+      const height = CHECKER_RADIUS * 0.75;
+      const rectX = BOARD_WIDTH + FRAME_WIDTH_X + CHECKER_RADIUS / 2;
+      const rectY = isWhiteOff
+        ? BOARD_HEIGHT - CY_PADDING * offIndex - offIndex * height
+        : FRAME_WIDTH + CY_PADDING * offIndex + offIndex * height;
+
+      toX = rectX + CHECKER_RADIUS;
+      toY = rectY + height / 2;
     } else {
       const toStackIndex = Math.max(
         isSameDirection

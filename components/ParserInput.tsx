@@ -144,7 +144,16 @@ export default function ParserInput() {
               id: newId,
               name: newCategoryNameTrimmed,
             });
-            await insertPosition(supabase, user, newId, positionData);
+            const success = await insertPosition(
+              supabase,
+              user,
+              newId,
+              positionData,
+            );
+            if (!success) {
+              setError("Could not save position");
+              return;
+            }
             setLastCategoryId(newId);
             setNewCategoryName("");
             setCategoryId(newId);
@@ -169,7 +178,16 @@ export default function ParserInput() {
         } else {
           // If user is logged in, insert position to Supabase
           if (user) {
-            await insertPosition(supabase, user, categoryId, positionData);
+            const success = await insertPosition(
+              supabase,
+              user,
+              categoryId,
+              positionData,
+            );
+            if (!success) {
+              setError("Could not save position");
+              return;
+            }
             setLastCategoryId(categoryId);
 
             // If user is not logged in, insert position to localStorage

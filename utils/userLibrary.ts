@@ -426,12 +426,17 @@ export async function movePositionToSupabase(
   positionId: string,
   targetCategoryId: string,
 ): Promise<boolean> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("positions")
     .update({ category_id: targetCategoryId })
-    .eq("id", positionId);
+    .eq("id", positionId)
+    .select();
   if (error) {
     console.error("Move position failed:", error);
+    return false;
+  }
+  if (data.length === 0) {
+    console.error("Move position failed: no rows updated");
     return false;
   }
   return true;
@@ -441,13 +446,19 @@ export async function deletePositionFromSupabase(
   supabase: SupabaseClient,
   positionId: string,
 ): Promise<boolean> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("positions")
     .delete()
-    .eq("id", positionId);
+    .eq("id", positionId)
+    .select();
 
   if (error) {
     console.error("Delete position failed:", error);
+    return false;
+  }
+
+  if (data.length === 0) {
+    console.error("Delete position failed: no rows deleted");
     return false;
   }
   return true;

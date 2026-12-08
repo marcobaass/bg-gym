@@ -10,6 +10,7 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
 import {
+  canUserEditCategory,
   getUserLibrary,
   insertCategory,
   insertPosition,
@@ -61,11 +62,13 @@ export default function ParserInput() {
   useEffect(() => {
     async function loadFolders() {
       const library = await getUserLibrary(supabase, user);
-      setFolders(library.library);
+      const allowedLibrary = library.library.filter((folder) =>
+        canUserEditCategory(user, folder.category.visibility),
+      );
+      setFolders(allowedLibrary);
       const lastId = getLastCategoryId();
-      const initialFolders = library.library;
       const exists = lastId
-        ? initialFolders.find((folder) => folder.category.id === lastId)
+        ? allowedLibrary.find((folder) => folder.category.id === lastId)
         : null;
       setCategoryId(exists ? exists.category.id : SENTINEL);
     }

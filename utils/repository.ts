@@ -209,7 +209,7 @@ export async function deleteCategory(
   supabase: SupabaseClient,
   user: User | null,
   categoryId: string,
-): Promise<void> {
+): Promise<boolean> {
   let userLibrary;
   if (!user) {
     userLibrary = loadUserLibrary();
@@ -221,12 +221,12 @@ export async function deleteCategory(
     (category) => category.category.id === categoryId,
   );
   if (!category) {
-    return;
+    return false;
   }
   const visibility = category.category.visibility;
 
   if (!canUserEditCategory(user, visibility)) {
-    return;
+    return false;
   }
   if (user) {
     return await deleteCategoryFromSupabase(supabase, user.id, categoryId);
@@ -241,6 +241,8 @@ export async function deleteCategory(
     delete sessionHistory[categoryId];
 
     localStorage.setItem("SessionHistory", JSON.stringify(sessionHistory));
+
+    return true;
   }
 }
 

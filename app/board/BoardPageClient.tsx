@@ -315,7 +315,17 @@ export default function BoardPageClient() {
       (position) => position.id !== currentId,
     );
     if (remainingPositionCount === 0) {
-      await deleteCategory(supabase, user ?? null, searchParamsCategoryId);
+      const hasDeletedCategory = await deleteCategory(
+        supabase,
+        user ?? null,
+        searchParamsCategoryId,
+      );
+
+      if (!hasDeletedCategory)
+        alert(
+          "The category is now empty but could not be deleted. You can delete it from the homepage.",
+        );
+
       router.push("/");
       return;
     } else if (currentPositionIndex >= newPositionData.length) {
@@ -356,7 +366,17 @@ export default function BoardPageClient() {
       (position) => position.id !== currentId,
     );
     if (remainingPositionCount === 0) {
-      await deleteCategory(supabase, user ?? null, searchParamsCategoryId);
+      const hasDeletedCategory = await deleteCategory(
+        supabase,
+        user ?? null,
+        searchParamsCategoryId,
+      );
+
+      if (!hasDeletedCategory)
+        alert(
+          "The category is now empty but could not be deleted. You can delete it from the homepage.",
+        );
+
       router.push("/");
       return;
     } else if (currentPositionIndex >= newPositionData.length) {

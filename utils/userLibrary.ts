@@ -548,7 +548,7 @@ export async function deleteCategoryFromSupabase(
   supabase: SupabaseClient,
   userId: string,
   categoryId: string,
-): Promise<void> {
+): Promise<boolean> {
   const { error: sessionDeleteError } = await supabase
     .from("category_sessions")
     .delete()
@@ -556,26 +556,33 @@ export async function deleteCategoryFromSupabase(
 
   if (sessionDeleteError) {
     console.error("Delete category sessions failed:", sessionDeleteError);
-    return;
+    return false;
   }
 
-  const { error: postionsDeleteError } = await supabase
+  const { error: positionsDeleteError } = await supabase
     .from("positions")
     .delete()
     .eq("category_id", categoryId);
 
-  if (postionsDeleteError) {
-    console.error("Delete positions failed:", postionsDeleteError);
-    return;
+  if (positionsDeleteError) {
+    console.error("Delete positions failed:", positionsDeleteError);
+    return false;
   }
 
-  const { error: categoryDeleteError } = await supabase
+  const { data, error: categoryDeleteError } = await supabase
     .from("categories")
     .delete()
-    .eq("id", categoryId);
+    .eq("id", categoryId)
+    .select();
 
   if (categoryDeleteError) {
-    console.error("Delete positions failed:", categoryDeleteError);
-    return;
+    console.error("Delete category failed:", categoryDeleteError);
+    return false;
   }
+
+  if (data.length === 0) {
+    console.error("No category deleted");
+    return false;
+  }
+  return true;
 }

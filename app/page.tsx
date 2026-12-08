@@ -135,7 +135,15 @@ export default function Home() {
   // todo: implement modal or dialog for confirmation instead of window.confirm
   const handleDeleteCategory = async (categoryId: string) => {
     if (window.confirm("Do you really want to delete this category?")) {
-      await deleteCategory(supabase, user, categoryId);
+      const hasDeletedCategory = await deleteCategory(
+        supabase,
+        user,
+        categoryId,
+      );
+      if (!hasDeletedCategory) {
+        alert("Could not delete category.");
+        return;
+      }
       setUserLibrary(await getUserLibrary(supabase, user));
       setSessionHistory(await getSessionHistory(supabase, user));
     }

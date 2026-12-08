@@ -406,7 +406,7 @@ export async function insertPositionToSupabase(
   userId: string,
   categoryId: string,
   position: Position,
-): Promise<void> {
+): Promise<boolean> {
   const { error } = await supabase.from("positions").insert({
     id: position.id,
     category_id: categoryId,
@@ -416,7 +416,9 @@ export async function insertPositionToSupabase(
 
   if (error) {
     console.error("Insert position failed:", error);
+    return false;
   }
+  return true;
 }
 
 export async function movePositionToSupabase(

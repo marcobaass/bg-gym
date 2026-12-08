@@ -157,8 +157,8 @@ export async function insertPosition(
   user: User | null,
   categoryId: string,
   position: Position,
-): Promise<void> {
-  if (!user) return;
+): Promise<boolean> {
+  if (!user) return false;
 
   const userLibrary = await getUserLibrary(supabase, user);
 
@@ -166,15 +166,20 @@ export async function insertPosition(
     (category) => category.category.id === categoryId,
   );
   if (!categoryEntry) {
-    return;
+    return false;
   }
 
   const visibility = categoryEntry.category.visibility;
   if (!canUserEditCategory(user, visibility)) {
-    return;
+    return false;
   }
 
-  await insertPositionToSupabase(supabase, user.id, categoryId, position);
+  return await insertPositionToSupabase(
+    supabase,
+    user.id,
+    categoryId,
+    position,
+  );
 }
 
 export async function insertCategory(

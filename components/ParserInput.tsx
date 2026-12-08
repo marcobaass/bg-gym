@@ -8,7 +8,7 @@ import {
 import { createBoardStateFromXgid } from "@/utils/xgid-parser";
 import { useState, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { User } from "@supabase/supabase-js";
+import { SupabaseClient, User } from "@supabase/supabase-js";
 import {
   canUserEditCategory,
   getUserLibrary,
@@ -18,6 +18,15 @@ import {
 import { UserLibrary } from "@/types/board";
 
 const SENTINEL = "__CREATE_NEW_CATEGORY__";
+
+// Loads the library, keeping only categories the user can edit
+const loadLibrary = async (supabase: SupabaseClient, user: User | null) => {
+  const library = await getUserLibrary(supabase, user);
+  const allowedLibrary = library.library.filter((folder) =>
+    canUserEditCategory(user, folder.category.visibility),
+  );
+  return allowedLibrary;
+};
 
 export default function ParserInput() {
   const supabase = createClient();
@@ -61,10 +70,7 @@ export default function ParserInput() {
   // Loading folders from Supabase or Localstorage
   useEffect(() => {
     async function loadFolders() {
-      const library = await getUserLibrary(supabase, user);
-      const allowedLibrary = library.library.filter((folder) =>
-        canUserEditCategory(user, folder.category.visibility),
-      );
+      const allowedLibrary = await loadLibrary(supabase, user);
       setFolders(allowedLibrary);
       const lastId = getLastCategoryId();
       const exists = lastId
@@ -189,8 +195,8 @@ export default function ParserInput() {
         setSuccess(`${positionData.analysisType} analysis saved successfully`);
 
         // Reload folders from Supabase
-        const library = await getUserLibrary(supabase, user);
-        setFolders(library.library);
+        const allowedLibrary = await loadLibrary(supabase, user);
+        setFolders(allowedLibrary);
       } else {
         setError("This is not a correct Position");
       }

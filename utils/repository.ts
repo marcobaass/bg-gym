@@ -152,6 +152,31 @@ export async function deletePosition(
   }
 }
 
+export async function insertPosition(
+  supabase: SupabaseClient,
+  user: User | null,
+  categoryId: string,
+  position: Position,
+): Promise<void> {
+  if (!user) return;
+
+  const userLibrary = await getUserLibrary(supabase, user);
+
+  const categoryEntry = userLibrary.library.find(
+    (category) => category.category.id === categoryId,
+  );
+  if (!categoryEntry) {
+    return;
+  }
+
+  const visibility = categoryEntry.category.visibility;
+  if (!canUserEditCategory(user, visibility)) {
+    return;
+  }
+
+  await insertPositionToSupabase(supabase, user.id, categoryId, position);
+}
+
 export async function insertCategory(
   supabase: SupabaseClient,
   user: User | null,
@@ -159,18 +184,6 @@ export async function insertCategory(
 ): Promise<void> {
   if (user) {
     await insertCategoryToSupabase(supabase, user.id, category);
-  }
-  return;
-}
-
-export async function insertPosition(
-  supabase: SupabaseClient,
-  user: User | null,
-  categoryId: string,
-  position: Position,
-): Promise<void> {
-  if (user) {
-    await insertPositionToSupabase(supabase, user.id, categoryId, position);
   }
   return;
 }

@@ -1,5 +1,5 @@
 ---
-name: design
+name: bg-design
 description: Entwirft ein Design für ein Element, eine Komponente oder eine Seite von bg-gym (Vorschau + Spezifikation), ohne Projektcode zu ändern. Marco setzt das Design danach selbst um. Mit "foundation" als Argument wird das Designsystem (Farben, Typografie, Abstände) entworfen.
 argument-hint: "<Komponente, Datei oder Seite> | foundation"
 disable-model-invocation: true
@@ -28,7 +28,7 @@ Ziel: $ARGUMENTS
 - Lies `app/globals.css` (`@theme`-Variablen).
 - **Fehlt ein Designsystem** (Farben, Schrift-Skala, Abstände, Radien) und ist das
   Argument nicht `foundation`: Stoppe, erkläre kurz warum, und schlage vor, zuerst
-  `/design foundation` auszuführen. Einzelne Elemente ohne gemeinsame Basis werden
+  `/bg-design foundation` auszuführen. Einzelne Elemente ohne gemeinsame Basis werden
   inkonsistent.
 - Ist es vorhanden: Verwende **ausschließlich** diese Tokens. Wenn etwas fehlt, schlage
   ein neues Token vor, statt Einzelwerte zu erfinden.
@@ -42,15 +42,19 @@ Ziel: $ARGUMENTS
 - Liefere die Tokens als Tabelle (Name, Wert, Verwendung), nicht als fertigen CSS-Block.
 
 ### 4. Vorschau erstellen
-- Erstelle eine eigenständige HTML-Datei im Scratchpad-Verzeichnis der Session
-  (nie im Projekt). Nutze **plain CSS** (kein Tailwind), damit Marco die Übersetzung
-  nach Tailwind selbst leisten muss.
+- Bevorzugt: neue Zeichenfläche(n) im bestehenden Design-Canvas
+  "bg-gym Design Foundation" (https://claude.ai/artifact/SciGzKCb5Rjcg9AqFHQJbC),
+  über die Artifact-Tools und die Anleitung des Design-Typs. Vorhandene Flächen
+  nicht überschreiben. Ohne Artifact-Tools: eigenständige HTML-Datei im
+  Scratchpad-Verzeichnis der Session (nie im Projekt).
+- Nutze **plain CSS** (kein Tailwind), damit Marco die Übersetzung nach Tailwind
+  selbst leisten muss. Die Tokens aus dem Canvas sind die Referenz.
 - Zeige das Element in den relevanten Größen nebeneinander, z. B. 375 × 667 (hochkant),
   667 × 375 (quer), Desktop – bzw. in den realen Containerbreiten des Elements.
 - Zeige wichtige Zustände: normal, hover/focus, aktiv, disabled, leer/lange Inhalte.
 - Verwende realistische Inhalte aus der App (Backgammon-Notation wie `13/7 8/7`,
   Equity-Werte, Kategorienamen), keine Platzhalter.
-- Nenne Marco den vollständigen absoluten Pfad der Datei.
+- Nenne Marco den Link zur Zeichenfläche bzw. den vollständigen absoluten Pfad der Datei.
 
 ### 5. Spezifikation im Chat (Deutsch)
 Knapp und strukturiert:

@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ground: #0f1115; /* page background */
+  --color-surface: #171a21; /* panels, cards */
+  --color-raised: #1f232c; /* secondary buttons, raised areas */
+  --color-line: #2a2f3a; /* borders, dividers */
+  --color-fg: #e8eaed; /* body text */
+  --color-fg-muted: #9aa1ad; /* secondary text, labels */
+  --color-fg-disabled: #5c6370; /* text on disabled buttons */
+  --color-accent: #7aa7ff; /* primary buttons, selection, focus */
+  --color-accent-hover: #9bbdff; /* accent hover */
+  --color-accent-fg: #0f1115; /* text on accent */
+  /* move quality */
+  --color-ok: #3fb68b;
+  --color-warn: #e8b04a;
+  --color-bad: #e5675a;
+  /* board */
+  --color-board-frame: #3a2a1f;
+  --color-board-felt: #2e4a40;
+  --color-point-a: #c8643b;
+  --color-point-b: #e2d3b0;
+  --color-checker-light: #f1e6cc;
+  --color-checker-light-rim: #8c7a55;
+  --color-checker-dark: #17191d;
+  --color-checker-dark-rim: #6b7380;
 }
 
-html, body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html,
+body {
+  background: var(--color-ground);
+  color: var(--color-fg);
+  font-family: var(--font-sans), sans-serif;
 }

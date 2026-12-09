@@ -19,7 +19,7 @@ export default function Button({
   return (
     <button
       type="button"
-      className={`h-11 text-base rounded-[10px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${variantClasses[variant]}`}
+      className={`h-11 text-base rounded-[10px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:bg-raised disabled:text-fg-disabled ${variantClasses[variant]}`}
       {...rest}
     >
       {children}

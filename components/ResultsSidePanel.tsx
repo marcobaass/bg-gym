@@ -2,6 +2,7 @@ import { Move, CubeOptionRow, BestCubeAction } from "@/types/board";
 import { Position, Category } from "@/types/board";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import Select from "@/components/ui/Select";
 
 type EditAction = "" | "move" | "delete";
 
@@ -96,57 +97,73 @@ export default function ResultsSidePanel({
               </Button>
             </div>
           ) : (
-            <div className="flex gap-2 flex-col items-start">
-              <label htmlFor="edit-position">Edit Position</label>
-
-              <select
-                name="edit"
-                id="edit-position"
-                value={editAction}
-                onChange={(e) => setEditAction(e.target.value as EditAction)}
-              >
-                <option value="">Select an action</option>
-                <option value="move">move</option>
-                <option value="delete">delete</option>
-              </select>
+            <div className="flex gap-4 flex-col">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="edit-position"
+                  className="text-sm text-fg-muted"
+                >
+                  Edit Position
+                </label>
+                <Select
+                  name="edit"
+                  id="edit-position"
+                  value={editAction}
+                  onChange={(e) => setEditAction(e.target.value as EditAction)}
+                >
+                  <option value="">Select an action</option>
+                  <option value="move">move</option>
+                  <option value="delete">delete</option>
+                </Select>
+              </div>
 
               {editAction === "move" && (
-                <select
-                  name="target-category"
-                  id="target-category"
-                  value={targetCategoryId ?? ""}
-                  onChange={(e) => setTargetCategoryId(e.target.value)}
-                >
-                  <option value="">Select a category</option>
-                  {categories
-                    .filter((category) => category.id !== currentCategoryId)
-                    .map((category) => (
-                      <option key={category.id} value={category.id}>
-                        {category.name}
-                      </option>
-                    ))}
-                </select>
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="target-category"
+                    className="text-sm text-fg-muted"
+                  >
+                    Move to category
+                  </label>
+                  <Select
+                    name="target-category"
+                    id="target-category"
+                    value={targetCategoryId ?? ""}
+                    onChange={(e) => setTargetCategoryId(e.target.value)}
+                  >
+                    <option value="">Select a category</option>
+                    {categories
+                      .filter((category) => category.id !== currentCategoryId)
+                      .map((category) => (
+                        <option key={category.id} value={category.id}>
+                          {category.name}
+                        </option>
+                      ))}
+                  </Select>
+                </div>
               )}
 
-              <Button
-                variant="primary"
-                disabled={
-                  !editAction || (editAction === "move" && !targetCategoryId)
-                }
-                onClick={() => handleEditAction(editAction)}
-              >
-                Apply
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setIsEditing(false);
-                  setEditAction("");
-                  setTargetCategoryId(null);
-                }}
-              >
-                Cancel
-              </Button>
+              <div className="flex gap-2">
+                <Button
+                  variant="primary"
+                  disabled={
+                    !editAction || (editAction === "move" && !targetCategoryId)
+                  }
+                  onClick={() => handleEditAction(editAction)}
+                >
+                  Apply
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setIsEditing(false);
+                    setEditAction("");
+                    setTargetCategoryId(null);
+                  }}
+                >
+                  Cancel
+                </Button>
+              </div>
             </div>
           )
         ) : null}

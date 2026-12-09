@@ -406,9 +406,9 @@ export default function BoardPageClient() {
   return isLoading ? (
     <div>Loading...</div>
   ) : positionData.length > 0 ? (
-    <div className="flex h-dvh w-full flex-row">
+    <div className="flex h-dvh w-full flex-col-reverse landscape:flex-row">
       {/* Results Side Panel */}
-      <aside className="min-w-[280px] flex-1">
+      <aside className="min-w-0 flex-1 min-h-0 overflow-y-auto">
         <ResultsSidePanel
           result={result}
           bestMoves={positionData[currentPositionIndex]?.bestMoves ?? []}
@@ -436,12 +436,7 @@ export default function BoardPageClient() {
       </aside>
 
       {/* Board */}
-      <div
-        className="flex h-dvh shrink-0 flex-col"
-        style={{
-          width: "min(80vw, calc(100svh * 5 / 4), calc(100vw - 380px))",
-        }}
-      >
+      <div className="flex h-auto landscape:h-dvh shrink-0 flex-col w-full landscape:w-[min(80vw,calc(100svh*5/4))]">
         <div className="relative w-full max-h-full aspect-5/4 @container">
           <BoardRenderer
             positionData={previewPosition ?? ui.currentPosition}

@@ -1,15 +1,25 @@
 import { ComponentProps } from "react";
 
+type ButtonVariant = "primary" | "secondary" | "ghost";
+
+type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
+
+const variantClasses = {
+  primary: "px-5 bg-accent text-accent-fg font-semibold hover:bg-accent-hover",
+  secondary:
+    "px-5 bg-raised border border-line text-fg font-medium hover:border-fg-muted",
+  ghost: "px-4 text-fg-muted font-medium hover:text-fg",
+};
+
 export default function Button({
   children,
+  variant = "primary",
   ...rest
-}: ComponentProps<"button">) {
+}: ButtonProps) {
   return (
     <button
       type="button"
-      className="h-11 px-5 bg-accent text-base text-accent-fg font-semibold
-      rounded-[10px] hover:bg-accent-hover focus-visible:outline-2
-      focus-visible:outline-accent focus-visible:outline-offset-2"
+      className={`h-11 text-base rounded-[10px] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${variantClasses[variant]}`}
       {...rest}
     >
       {children}

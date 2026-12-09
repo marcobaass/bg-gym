@@ -91,13 +91,9 @@ export default function ResultsSidePanel({
         {canEditPosition ? (
           !isEditing ? (
             <div className="w-full">
-              <button
-                className="px-2 py-2 bg-indigo-600 text-white rounded"
-                type="button"
-                onClick={() => setIsEditing(true)}
-              >
-                Edit Position
-              </button>
+              <Button variant="secondary" onClick={() => setIsEditing(true)}>
+                Edit
+              </Button>
             </div>
           ) : (
             <div className="flex gap-2 flex-col items-start">
@@ -132,19 +128,17 @@ export default function ResultsSidePanel({
                 </select>
               )}
 
-              <button
-                className="px-2 py-2 bg-indigo-600 text-white rounded"
-                type="button"
+              <Button
+                variant="primary"
                 disabled={
                   !editAction || (editAction === "move" && !targetCategoryId)
                 }
                 onClick={() => handleEditAction(editAction)}
               >
                 Apply
-              </button>
-              <button
-                className="px-2 py-2 bg-indigo-600 text-white rounded"
-                type="button"
+              </Button>
+              <Button
+                variant="ghost"
                 onClick={() => {
                   setIsEditing(false);
                   setEditAction("");
@@ -152,7 +146,7 @@ export default function ResultsSidePanel({
                 }}
               >
                 Cancel
-              </button>
+              </Button>
             </div>
           )
         ) : null}

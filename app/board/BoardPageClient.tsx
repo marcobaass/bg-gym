@@ -408,7 +408,7 @@ export default function BoardPageClient() {
   ) : positionData.length > 0 ? (
     <div className="flex h-dvh w-full flex-col-reverse landscape:flex-row">
       {/* Results Side Panel */}
-      <aside className="min-w-0 flex-1 min-h-0 overflow-y-auto">
+      <aside className="@container min-w-0 flex-1 min-h-0 overflow-y-auto">
         <ResultsSidePanel
           result={result}
           bestMoves={positionData[currentPositionIndex]?.bestMoves ?? []}

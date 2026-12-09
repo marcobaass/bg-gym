@@ -80,8 +80,8 @@ export default function ResultsSidePanel({
   };
 
   return (
-    <div className="w-full">
-      <div className="w-full bg-white/25 backdrop-blur-sm p-8">
+    <div className="w-full text-sm @md:text-base">
+      <div className="w-full bg-surface @md:p-6 p-4 border border-line rounded-[10px]">
         <div className="text-lg font-semibold mb-2">
           Position {currentPositionIndex + 1} of {positionData.length}
         </div>

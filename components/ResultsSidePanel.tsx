@@ -1,6 +1,7 @@
 import { Move, CubeOptionRow, BestCubeAction } from "@/types/board";
 import { Position, Category } from "@/types/board";
 import { useState } from "react";
+import Button from "@/components/ui/Button";
 
 type EditAction = "" | "move" | "delete";
 
@@ -229,23 +230,9 @@ export default function ResultsSidePanel({
             </h3>
             <h3>Score: {totalScore}</h3>
             {currentPositionIndex === positionData.length - 1 ? (
-              <button
-                onClick={() => {
-                  handleSessionDone();
-                }}
-                className="px-4 py-2 bg-indigo-600 text-white rounded"
-              >
-                Done
-              </button>
+              <Button onClick={handleSessionDone}>Done</Button>
             ) : (
-              <button
-                onClick={() => {
-                  handleNextPosition();
-                }}
-                className="px-4 py-2 bg-indigo-600 text-white rounded"
-              >
-                Next
-              </button>
+              <Button onClick={handleNextPosition}>Next</Button>
             )}
           </div>
         )}

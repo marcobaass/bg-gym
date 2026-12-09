@@ -21,8 +21,6 @@ export default function DoublingCube({
 
   const { POINT_WIDTH, BOARD_HEIGHT } = calculatedDimensions;
 
-  const CHECKER_RADIUS = (POINT_WIDTH * 0.8) / 2;
-
   const FRAME_WIDTH = boardConfig.FRAME_WIDTH;
   const FRAME_WIDTH_X = boardConfig.FRAME_WIDTH_X;
 

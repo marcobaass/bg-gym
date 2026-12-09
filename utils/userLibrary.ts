@@ -5,7 +5,7 @@ import {
   SessionsByCategory,
   UserLibrary,
 } from "@/types/board";
-import { SupabaseClient, User } from "@supabase/supabase-js";
+import { SupabaseClient } from "@supabase/supabase-js";
 
 export function isCategoryNameTaken(userCategories: Category[], name: string) {
   const inputName = name.toLowerCase().trim();
@@ -307,14 +307,14 @@ export async function importLocalStorageToSupabase(
         });
 
       if (categoryError) {
-        console.error("Import category failed:", categoryError);
-        if ((categoryError as any).code === "23505") {
-          // Kategorie gibt es schon → so behandeln, als wäre sie in der Cloud
+        if (categoryError.code === "23505") {
+          // Category already exists → treat it as already in the cloud
           existingCategoryIdsCloud.add(categoryId);
-          // knownCategoriesCloud auch ergänzen, damit NameTaken später passt
+          // Also add to knownCategoriesCloud so the name check stays correct
           knownCategoriesCloud.push({ id: categoryId, name });
           continue;
         }
+        console.error("Import category failed:", categoryError);
         return;
       }
 
@@ -361,13 +361,13 @@ export async function importLocalStorageToSupabase(
         });
 
       if (sessionError) {
-        console.error("Import session failed:", sessionError);
-        // Duplicate primary key? → Session gibt es schon → weitermachen
-        if ((sessionError as any).code === "23505") {
+        // Duplicate primary key → session already exists, skip it
+        if (sessionError.code === "23505") {
           existingSessionIdsCloud.add(session.id);
           continue;
         }
-        // andere Fehler: Import abbrechen
+        console.error("Import session failed:", sessionError);
+        // Any other error: abort the import
         return;
       }
 

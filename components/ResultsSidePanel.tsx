@@ -26,13 +26,13 @@ type Props = {
   onPreviewMove: (hoveredRank: number | null) => void;
 };
 
-function getMistakeColor(equityDiff: number): string {
+function getMistakeClass(equityDiff: number): string {
   if (equityDiff <= 0.02) {
-    return "green";
+    return "bg-ok/25";
   } else if (equityDiff < 0.08) {
-    return "yellow";
+    return "bg-warn/25";
   } else {
-    return "red";
+    return "bg-bad/25";
   }
 }
 
@@ -170,28 +170,23 @@ export default function ResultsSidePanel({
 
         {isConfirmed && (
           <>
-            {cubeOptions &&
-              cubeOptions.length > 0 &&
-              currentPosition?.analysisEngine && (
-                <p className="text-sm mb-2">
-                  Analysis: {currentPosition.analysisEngine}
-                </p>
-              )}
-            <ul>
+            {currentPosition?.analysisEngine && (
+              <p className="text-sm mb-2">
+                Analysis: {currentPosition.analysisEngine}
+              </p>
+            )}
+            <ul className="flex flex-col gap-1">
               {cubeOptions && cubeOptions.length > 0
                 ? cubeOptions.map((opt) => {
                     return (
                       <li
-                        key={crypto.randomUUID()}
-                        className="flex gap-3 rounded-md p-0.5"
-                        style={{
-                          backgroundColor: opt.isUserOption
-                            ? getMistakeColor(opt.equityDiff)
-                            : undefined,
-                        }}
+                        key={opt.label}
+                        className={`flex gap-3 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
                       >
                         <p>{opt.label}</p>
-                        <p>{opt.equityDiff.toFixed(3)}</p>
+                        <p className="ml-auto font-mono tabular-nums shrink-0">
+                          {opt.equityDiff.toFixed(3)}
+                        </p>
                       </li>
                     );
                   })
@@ -204,28 +199,31 @@ export default function ResultsSidePanel({
                         onMouseEnter={() => onPreviewMove(bestMove.rank)}
                         onMouseLeave={() => onPreviewMove(null)}
                         onClick={() => onPreviewMove(bestMove.rank)}
-                        className="flex gap-3 rounded-md p-0.5"
-                        style={{
-                          backgroundColor: isUserMove
-                            ? getMistakeColor(equityDiff)
-                            : undefined,
-                        }}
+                        className={`flex gap-1.5 rounded-md px-3 py-2 ${isUserMove ? getMistakeClass(equityDiff) : ""}`}
                       >
-                        <p>{bestMove.rank}.</p>
-                        {bestMove.move
-                          .map((move) => {
-                            const from = move[0] < 0 ? "Bar" : move[0];
-                            const to =
-                              move[1] === 25 || move[1] === -1
-                                ? "Off"
-                                : move[1];
-                            return `${from}/${to}`;
-                          })
-                          .join(", ")}
+                        <p className="min-w-5 tabular-nums text-fg-muted shrink-0">
+                          {bestMove.rank}.
+                        </p>
                         <p>
+                          {bestMove.move
+                            .map((move) => {
+                              const from = move[0] < 0 ? "Bar" : move[0];
+                              const to =
+                                move[1] === 25 || move[1] === -1
+                                  ? "Off"
+                                  : move[1];
+                              return `${from}/${to}`;
+                            })
+                            .join(", ")}
+                        </p>
+                        <p className="ml-auto font-mono tabular-nums shrink-0">
                           {(bestMove.equity - bestMoves[0].equity).toFixed(3)}
                         </p>
-                        <p>{bestMove.engine ?? ""}</p>
+                        {bestMove.engine !== currentPosition.analysisEngine && (
+                          <p className="text-xs text-fg-muted">
+                            {bestMove.engine}
+                          </p>
+                        )}
                       </li>
                     );
                   })}

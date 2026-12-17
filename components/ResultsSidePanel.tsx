@@ -36,6 +36,16 @@ function getMistakeClass(equityDiff: number): string {
   }
 }
 
+function getMistakeSymbol(equityDiff: number): string {
+  if (equityDiff <= 0.02) {
+    return "\u2713";
+  } else if (equityDiff < 0.08) {
+    return "?";
+  } else {
+    return "??";
+  }
+}
+
 function formatEquityLoss(equityDiff: number): string {
   return (-equityDiff).toFixed(3);
 }
@@ -188,9 +198,14 @@ export default function ResultsSidePanel({
                         className={`flex gap-1.5 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
                       >
                         <p>{opt.label}</p>
-                        <p className="ml-auto font-mono tabular-nums shrink-0">
-                          {formatEquityLoss(opt.equityDiff)}
-                        </p>
+                        <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
+                          <p>{formatEquityLoss(opt.equityDiff)}</p>
+                          <p
+                            className={`min-w-5 ${opt.isUserOption ? "font-semibold" : "text-fg-muted"}`}
+                          >
+                            {getMistakeSymbol(opt.equityDiff)}
+                          </p>
+                        </div>
                       </li>
                     );
                   })
@@ -220,9 +235,14 @@ export default function ResultsSidePanel({
                             })
                             .join(", ")}
                         </p>
-                        <p className="ml-auto font-mono tabular-nums shrink-0">
-                          {formatEquityLoss(equityDiff)}
-                        </p>
+                        <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
+                          <p>{formatEquityLoss(equityDiff)}</p>
+                          <p
+                            className={`min-w-5 ${isUserMove ? "font-semibold" : "text-fg-muted"}`}
+                          >
+                            {getMistakeSymbol(equityDiff)}
+                          </p>
+                        </div>
                         {bestMove.engine !== currentPosition.analysisEngine && (
                           <p className="text-xs text-fg-muted">
                             {bestMove.engine}

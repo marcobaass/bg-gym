@@ -36,6 +36,10 @@ function getMistakeClass(equityDiff: number): string {
   }
 }
 
+function formatEquityLoss(equityDiff: number): string {
+  return (-equityDiff).toFixed(3);
+}
+
 export default function ResultsSidePanel({
   result,
   bestMoves,
@@ -181,11 +185,11 @@ export default function ResultsSidePanel({
                     return (
                       <li
                         key={opt.label}
-                        className={`flex gap-3 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
+                        className={`flex gap-1.5 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
                       >
                         <p>{opt.label}</p>
                         <p className="ml-auto font-mono tabular-nums shrink-0">
-                          {opt.equityDiff.toFixed(3)}
+                          {formatEquityLoss(opt.equityDiff)}
                         </p>
                       </li>
                     );
@@ -199,7 +203,7 @@ export default function ResultsSidePanel({
                         onMouseEnter={() => onPreviewMove(bestMove.rank)}
                         onMouseLeave={() => onPreviewMove(null)}
                         onClick={() => onPreviewMove(bestMove.rank)}
-                        className={`flex gap-1.5 rounded-md px-3 py-2 ${isUserMove ? getMistakeClass(equityDiff) : ""}`}
+                        className={`flex gap-1.5 rounded-md px-3 py-2 cursor-pointer transition-colors ${isUserMove ? getMistakeClass(equityDiff) : "hover:bg-fg/15"}`}
                       >
                         <p className="min-w-5 tabular-nums text-fg-muted shrink-0">
                           {bestMove.rank}.
@@ -217,7 +221,7 @@ export default function ResultsSidePanel({
                             .join(", ")}
                         </p>
                         <p className="ml-auto font-mono tabular-nums shrink-0">
-                          {(bestMove.equity - bestMoves[0].equity).toFixed(3)}
+                          {formatEquityLoss(equityDiff)}
                         </p>
                         {bestMove.engine !== currentPosition.analysisEngine && (
                           <p className="text-xs text-fg-muted">

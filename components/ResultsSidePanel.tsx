@@ -98,8 +98,25 @@ export default function ResultsSidePanel({
   return (
     <div className="w-full text-sm @md:text-base">
       <div className="w-full bg-surface @md:p-6 p-4 border border-line rounded-[10px]">
-        <div className="text-lg font-semibold mb-2">
-          Position {currentPositionIndex + 1} of {positionData.length}
+        {/* Heading */}
+        <div className="flex items-baseline gap-2 mb-2">
+          <h2 className="text-lg font-semibold">
+            Position {currentPositionIndex + 1} of {positionData.length}
+          </h2>
+          <p className="ml-auto font-mono text-fg-muted text-sm">
+            Score: {totalScore}
+          </p>
+        </div>
+
+        {/* Progressbar */}
+
+        <div className="h-1 rounded-full bg-line" aria-hidden="true">
+          <div
+            className="h-1 rounded-full bg-accent"
+            style={{
+              width: `${((currentPositionIndex + 1) / positionData.length) * 100}%`,
+            }}
+          ></div>
         </div>
 
         {/* Edit Position */}
@@ -261,7 +278,6 @@ export default function ResultsSidePanel({
               Points:{" "}
               {cubeOptions && cubeOptions.length > 0 ? cubePoints : score}
             </h3>
-            <h3>Score: {totalScore}</h3>
             {currentPositionIndex === positionData.length - 1 ? (
               <Button onClick={handleSessionDone}>Done</Button>
             ) : (

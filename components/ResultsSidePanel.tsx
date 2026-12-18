@@ -96,39 +96,125 @@ export default function ResultsSidePanel({
   };
 
   return (
-    <div className="w-full text-sm @md:text-base">
-      <div className="w-full bg-surface @md:p-6 p-4 border border-line rounded-[10px]">
-        {/* Heading */}
-        <div className="flex items-baseline gap-2 mb-2">
-          <h2 className="text-lg font-semibold">
-            Position {currentPositionIndex + 1} of {positionData.length}
-          </h2>
-          <p className="ml-auto font-mono text-fg-muted text-sm">
-            Score: {totalScore}
-          </p>
-        </div>
+    <div className="flex flex-col gap-3 w-full bg-surface @md:p-6 p-4 text-sm @md:text-base min-h-full">
+      {/* Heading */}
+      <div className="flex items-baseline gap-2">
+        <h2 className="text-lg font-semibold">
+          Position {currentPositionIndex + 1} of {positionData.length}
+        </h2>
+        <p className="ml-auto font-mono text-fg-muted text-sm">
+          Score: {totalScore}
+        </p>
+      </div>
 
-        {/* Progressbar */}
+      {/* Progressbar */}
+      <div className="h-1 rounded-full bg-line" aria-hidden="true">
+        <div
+          className="h-1 rounded-full bg-accent"
+          style={{
+            width: `${((currentPositionIndex + 1) / positionData.length) * 100}%`,
+          }}
+        ></div>
+      </div>
 
-        <div className="h-1 rounded-full bg-line" aria-hidden="true">
-          <div
-            className="h-1 rounded-full bg-accent"
-            style={{
-              width: `${((currentPositionIndex + 1) / positionData.length) * 100}%`,
-            }}
-          ></div>
-        </div>
+      {isConfirmed && (
+        <>
+          <ul className="flex flex-col gap-1">
+            {cubeOptions && cubeOptions.length > 0
+              ? cubeOptions.map((opt) => {
+                  return (
+                    <li
+                      key={opt.label}
+                      className={`flex gap-1.5 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
+                    >
+                      <p>{opt.label}</p>
+                      <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
+                        <p>{formatEquityLoss(opt.equityDiff)}</p>
+                        <p
+                          className={`min-w-5 ${opt.isUserOption ? "font-semibold" : "text-fg-muted"}`}
+                        >
+                          {getMistakeSymbol(opt.equityDiff)}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })
+              : bestMoves.map((bestMove) => {
+                  const isUserMove = bestMove.rank === result?.rank;
+                  const equityDiff = bestMoves[0].equity - bestMove.equity;
+                  return (
+                    <li
+                      key={bestMove.rank}
+                      onMouseEnter={() => onPreviewMove(bestMove.rank)}
+                      onMouseLeave={() => onPreviewMove(null)}
+                      onClick={() => onPreviewMove(bestMove.rank)}
+                      className={`flex gap-1.5 rounded-md px-3 py-2 cursor-pointer transition-colors ${isUserMove ? getMistakeClass(equityDiff) : "hover:bg-fg/15"}`}
+                    >
+                      <p className="min-w-5 tabular-nums text-fg-muted shrink-0">
+                        {bestMove.rank}.
+                      </p>
+                      <p>
+                        {bestMove.move
+                          .map((move) => {
+                            const from = move[0] < 0 ? "Bar" : move[0];
+                            const to =
+                              move[1] === 25 || move[1] === -1
+                                ? "Off"
+                                : move[1];
+                            return `${from}/${to}`;
+                          })
+                          .join(", ")}
+                      </p>
+                      <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
+                        <p>{formatEquityLoss(equityDiff)}</p>
+                        <p
+                          className={`min-w-5 ${isUserMove ? "font-semibold" : "text-fg-muted"}`}
+                        >
+                          {getMistakeSymbol(equityDiff)}
+                        </p>
+                      </div>
+                      {bestMove.engine !== currentPosition.analysisEngine && (
+                        <p className="text-xs text-fg-muted">
+                          {bestMove.engine}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+          </ul>
 
+          {bestActionText && (
+            <p className="text-fg-muted">
+              Best:{" "}
+              <span className="text-fg font-medium">{bestActionText}</span>
+            </p>
+          )}
+
+          <div className="flex items-baseline gap-2">
+            <p className="font-mono text-fg text-sm">
+              +{cubeOptions && cubeOptions.length > 0 ? cubePoints : score}{" "}
+              points
+            </p>
+
+            {currentPosition?.analysisEngine && (
+              <p className="text-xs text-fg-muted ml-auto">
+                {currentPosition.analysisEngine}
+              </p>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* Buttons */}
+      <div className="flex gap-2 mt-auto">
         {/* Edit Position */}
         {canEditPosition ? (
           !isEditing ? (
-            <div className="w-full">
-              <Button variant="secondary" onClick={() => setIsEditing(true)}>
-                Edit
-              </Button>
-            </div>
+            <Button variant="secondary" onClick={() => setIsEditing(true)}>
+              Edit
+            </Button>
           ) : (
-            <div className="flex gap-4 flex-col">
+            <div className="flex gap-4 flex-col flex-1">
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="edit-position"
@@ -147,7 +233,6 @@ export default function ResultsSidePanel({
                   <option value="delete">delete</option>
                 </Select>
               </div>
-
               {editAction === "move" && (
                 <div className="flex flex-col gap-1.5">
                   <label
@@ -173,7 +258,6 @@ export default function ResultsSidePanel({
                   </Select>
                 </div>
               )}
-
               <div className="flex gap-2">
                 <Button
                   variant="primary"
@@ -198,90 +282,16 @@ export default function ResultsSidePanel({
             </div>
           )
         ) : null}
-
-        {isConfirmed && (
-          <>
-            {currentPosition?.analysisEngine && (
-              <p className="text-sm mb-2">
-                Analysis: {currentPosition.analysisEngine}
-              </p>
-            )}
-            <ul className="flex flex-col gap-1">
-              {cubeOptions && cubeOptions.length > 0
-                ? cubeOptions.map((opt) => {
-                    return (
-                      <li
-                        key={opt.label}
-                        className={`flex gap-1.5 rounded-md px-3 py-2 ${opt.isUserOption ? getMistakeClass(opt.equityDiff) : ""}`}
-                      >
-                        <p>{opt.label}</p>
-                        <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
-                          <p>{formatEquityLoss(opt.equityDiff)}</p>
-                          <p
-                            className={`min-w-5 ${opt.isUserOption ? "font-semibold" : "text-fg-muted"}`}
-                          >
-                            {getMistakeSymbol(opt.equityDiff)}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })
-                : bestMoves.map((bestMove) => {
-                    const isUserMove = bestMove.rank === result?.rank;
-                    const equityDiff = bestMoves[0].equity - bestMove.equity;
-                    return (
-                      <li
-                        key={bestMove.rank}
-                        onMouseEnter={() => onPreviewMove(bestMove.rank)}
-                        onMouseLeave={() => onPreviewMove(null)}
-                        onClick={() => onPreviewMove(bestMove.rank)}
-                        className={`flex gap-1.5 rounded-md px-3 py-2 cursor-pointer transition-colors ${isUserMove ? getMistakeClass(equityDiff) : "hover:bg-fg/15"}`}
-                      >
-                        <p className="min-w-5 tabular-nums text-fg-muted shrink-0">
-                          {bestMove.rank}.
-                        </p>
-                        <p>
-                          {bestMove.move
-                            .map((move) => {
-                              const from = move[0] < 0 ? "Bar" : move[0];
-                              const to =
-                                move[1] === 25 || move[1] === -1
-                                  ? "Off"
-                                  : move[1];
-                              return `${from}/${to}`;
-                            })
-                            .join(", ")}
-                        </p>
-                        <div className="flex gap-1.5 ml-auto font-mono shrink-0 tabular-nums">
-                          <p>{formatEquityLoss(equityDiff)}</p>
-                          <p
-                            className={`min-w-5 ${isUserMove ? "font-semibold" : "text-fg-muted"}`}
-                          >
-                            {getMistakeSymbol(equityDiff)}
-                          </p>
-                        </div>
-                        {bestMove.engine !== currentPosition.analysisEngine && (
-                          <p className="text-xs text-fg-muted">
-                            {bestMove.engine}
-                          </p>
-                        )}
-                      </li>
-                    );
-                  })}
-            </ul>
-          </>
-        )}
-        {bestActionText && isConfirmed && <p>Best Choice: {bestActionText}</p>}
-        {isConfirmed && (
-          <div>
-            <h3>
-              Points:{" "}
-              {cubeOptions && cubeOptions.length > 0 ? cubePoints : score}
-            </h3>
+        {isConfirmed && !isEditing && (
+          <div className="flex flex-1">
             {currentPositionIndex === positionData.length - 1 ? (
-              <Button onClick={handleSessionDone}>Done</Button>
+              <Button className="flex-1" onClick={handleSessionDone}>
+                Done
+              </Button>
             ) : (
-              <Button onClick={handleNextPosition}>Next</Button>
+              <Button className="flex-1" onClick={handleNextPosition}>
+                Next position
+              </Button>
             )}
           </div>
         )}

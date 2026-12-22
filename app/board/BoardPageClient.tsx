@@ -44,6 +44,7 @@ import {
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
 import ResultsSidePanel from "@/components/ResultsSidePanel";
+import Button from "@/components/ui/Button";
 
 const supabase = createClient();
 
@@ -449,7 +450,7 @@ export default function BoardPageClient() {
           />
           {(current?.analysisType === "Cube" ||
             current?.analysisType === "Move") && (
-            <div className="absolute inset-0 flex flex-col gap-[1.5cqw] items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <div className="absolute text-[2cqw] left-[27.4%] top-[50%] -translate-x-1/2 -translate-y-1/2 text-center pointer-events-auto">
                 <CubeDecisionButtons
                   isCubePosition={isCubePosition}
@@ -460,26 +461,33 @@ export default function BoardPageClient() {
                   isRedouble={isRedouble}
                 />
               </div>
-              {current?.analysisType === "Move" && (
-                <button
-                  className="text-[1.5cqw] px-[1cqw] py-[0.25cqw] rounded-[0.5cqw] border-[0.15cqw] border-black enabled:bg-gray-100 disabled:bg-gray-300 text-black enabled:hover:bg-white pointer-events-auto enabled:cursor-pointer"
-                  onClick={() => dispatch({ type: "UNDO_MOVE" })}
-                  disabled={ui.moveHistory.length === 0 || isConfirmed}
-                >
-                  ↩
-                </button>
-              )}
-              <SubmitButton
-                current={current}
-                handleSubmitMove={handleSubmitMove}
-                handleSubmitCubeDecision={handleSubmitCubeDecision}
-                disabled={
-                  isConfirmed ||
-                  (current?.analysisType === "Move"
-                    ? !canISubmitMove()
-                    : cubeDecision === null)
-                }
-              />
+
+              {/* Wrapper for Submit and Undo */}
+              <div className="flex gap-2 absolute left-[27.4%] top-[50%] -translate-x-1/2 -translate-y-1/2 lg:flex-col lg:static lg:translate-none">
+                {!isConfirmed && current?.analysisType === "Move" && (
+                  <Button
+                    className="pointer-events-auto"
+                    onClick={() => dispatch({ type: "UNDO_MOVE" })}
+                    disabled={ui.moveHistory.length === 0}
+                    variant="light"
+                    aria-label="Undo"
+                  >
+                    <span className="text-lg">{"\u21A9\uFE0E"}</span>
+                  </Button>
+                )}
+                {!isConfirmed && (
+                  <SubmitButton
+                    current={current}
+                    handleSubmitMove={handleSubmitMove}
+                    handleSubmitCubeDecision={handleSubmitCubeDecision}
+                    disabled={
+                      current?.analysisType === "Move"
+                        ? !canISubmitMove()
+                        : cubeDecision === null
+                    }
+                  />
+                )}
+              </div>
             </div>
           )}
         </div>

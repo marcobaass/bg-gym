@@ -18,6 +18,7 @@
   --color-accent-fg: #0f1115; /* text on accent */
   /* move quality */
   --color-ok: #3fb68b;
+  --color-ok-hover: #5cc9a0;
   --color-warn: #e8b04a;
   --color-bad: #e5675a;
   /* board */

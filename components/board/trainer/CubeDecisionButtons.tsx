@@ -21,34 +21,45 @@ export default function CubeDecisionButtons({
     decision: CubeDecision,
     isRedouble: boolean,
   ): string {
-    const prefix = isRedouble ? "Re" : "";
+    const action = isRedouble ? "Redouble" : "Double";
 
     switch (decision) {
       case "No Double":
         return isRedouble ? "No redouble" : "No double";
       case "Double/Take":
-        return `${prefix}double/Take`; // "Double/Take" or "Redouble/Take"
+        return `${action}/Take`; // "Double/Take" or "Redouble/Take"
       case "Double/Pass":
-        return `${prefix}double/Pass`; // "Double/Pass" or "Redouble/Pass"
+        return `${action}/Pass`; // "Double/Pass" or "Redouble/Pass"
     }
   }
 
   return (
-    <div className="flex items-center justify-center flex-col gap-3 items-stretch">
+    <div className="flex flex-col gap-1">
       {isCubePosition && (
         <>
+          <div className="flex items-center gap-2 mb-1 text-fg-muted">
+            <span
+              className={clsx(
+                "size-4 shrink-0 rounded-full border-2",
+                userColor === "White"
+                  ? "bg-checker-light border-checker-light-rim"
+                  : "bg-checker-dark border-checker-dark-rim",
+              )}
+              aria-hidden="true"
+            ></span>
+            <p>{userColor}&apos;s cube decision</p>
+          </div>
           {cubeDecisions.map((decision) => (
             <button
               key={decision}
               type="button"
               onClick={() => setCubeDecision(decision)}
+              aria-pressed={cubeDecision === decision}
               className={clsx(
-                "px-3 py-1 rounded disabled:bg-gray-400 shadow-lg  cursor-pointer",
+                "h-11 px-3 rounded-md border text-left font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
                 cubeDecision === decision
-                  ? "bg-blue-600 text-white"
-                  : userColor === "White"
-                    ? "bg-[#FEEAA0] text-gray-800 hover:bg-gray-300"
-                    : "bg-gray-800 text-white hover:bg-gray-500",
+                  ? "border-accent bg-accent/15 text-fg"
+                  : "border-line bg-raised text-fg hover:border-fg-muted",
               )}
             >
               {getCubeButtonLabel(decision, isRedouble)}

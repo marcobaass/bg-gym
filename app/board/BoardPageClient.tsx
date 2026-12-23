@@ -29,7 +29,6 @@ import { useSearchParams, useRouter } from "next/navigation";
 
 import useBoardDestinationClick from "./_hooks/useBoardDestinationClick";
 
-import CubeDecisionButtons from "@/components/board/trainer/CubeDecisionButtons";
 import SubmitButton from "@/components/board/trainer/SubmitButton";
 import useBoardSubmitCubeDecision from "./_hooks/useBoardSubmitCubeDecision";
 import {
@@ -69,7 +68,6 @@ export default function BoardPageClient() {
   const [cubeDecision, setCubeDecision] = useState<CubeDecision | null>(null);
 
   const current = positionData[currentPositionIndex] ?? null;
-  const isRedouble = current ? current.cubeOwner !== "none" : false;
 
   const [cubeOptions, setCubeOptions] = useState<CubeOptionRow[]>([]);
   const [cubePoints, setCubePoints] = useState<number>(0);
@@ -402,8 +400,6 @@ export default function BoardPageClient() {
     return usedDice === maxDiceUsable;
   };
 
-  const isCubePosition = current?.analysisType === "Cube";
-
   return isLoading ? (
     <div>Loading...</div>
   ) : positionData.length > 0 ? (
@@ -433,6 +429,11 @@ export default function BoardPageClient() {
             )?.visibility,
           )}
           onPreviewMove={setHoveredRank}
+          cubeDecisions={cubeDecisions}
+          cubeDecision={cubeDecision}
+          setCubeDecision={setCubeDecision}
+          userColor={userColor}
+          handleSubmitCubeDecision={handleSubmitCubeDecision}
         />
       </aside>
 
@@ -451,17 +452,6 @@ export default function BoardPageClient() {
           {(current?.analysisType === "Cube" ||
             current?.analysisType === "Move") && (
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <div className="absolute text-[2cqw] left-[27.4%] top-[50%] -translate-x-1/2 -translate-y-1/2 text-center pointer-events-auto">
-                <CubeDecisionButtons
-                  isCubePosition={isCubePosition}
-                  cubeDecisions={cubeDecisions}
-                  setCubeDecision={setCubeDecision}
-                  cubeDecision={cubeDecision}
-                  userColor={userColor}
-                  isRedouble={isRedouble}
-                />
-              </div>
-
               {/* Wrapper for Submit and Undo */}
               <div className="flex gap-2 absolute left-[27.4%] top-[50%] -translate-x-1/2 -translate-y-1/2 lg:flex-col lg:static lg:translate-none">
                 {!isConfirmed && current?.analysisType === "Move" && (
@@ -475,16 +465,10 @@ export default function BoardPageClient() {
                     <span className="text-lg">{"\u21A9\uFE0E"}</span>
                   </Button>
                 )}
-                {!isConfirmed && (
+                {!isConfirmed && current?.analysisType === "Move" && (
                   <SubmitButton
-                    current={current}
                     handleSubmitMove={handleSubmitMove}
-                    handleSubmitCubeDecision={handleSubmitCubeDecision}
-                    disabled={
-                      current?.analysisType === "Move"
-                        ? !canISubmitMove()
-                        : cubeDecision === null
-                    }
+                    disabled={!canISubmitMove()}
                   />
                 )}
               </div>

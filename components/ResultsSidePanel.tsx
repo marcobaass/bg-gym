@@ -1,8 +1,14 @@
-import { Move, CubeOptionRow, BestCubeAction } from "@/types/board";
-import { Position, Category } from "@/types/board";
+import {
+  Move,
+  CubeOptionRow,
+  BestCubeAction,
+  CubeDecision,
+} from "@/types/board";
+import { Position, Category, Color } from "@/types/board";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import Select from "@/components/ui/Select";
+import CubeDecisionButtons from "@/components/board/trainer/CubeDecisionButtons";
 
 type EditAction = "" | "move" | "delete";
 
@@ -24,6 +30,11 @@ type Props = {
   onDeletePosition: () => void;
   canEditPosition: boolean;
   onPreviewMove: (hoveredRank: number | null) => void;
+  cubeDecisions: CubeDecision[];
+  cubeDecision: CubeDecision | null;
+  setCubeDecision: (decision: CubeDecision) => void;
+  userColor: Color;
+  handleSubmitCubeDecision: () => void;
 };
 
 function getMistakeClass(equityDiff: number): string {
@@ -68,6 +79,11 @@ export default function ResultsSidePanel({
   onDeletePosition,
   canEditPosition,
   onPreviewMove,
+  cubeDecisions,
+  cubeDecision,
+  setCubeDecision,
+  userColor,
+  handleSubmitCubeDecision,
 }: Props) {
   const currentPosition = positionData[currentPositionIndex];
   const bestEntry = currentPosition?.cubeActions.find(
@@ -94,6 +110,12 @@ export default function ResultsSidePanel({
     setEditAction("");
     setTargetCategoryId(null);
   };
+
+  const isCubePosition = currentPosition?.analysisType === "Cube";
+
+  const isRedouble = currentPosition
+    ? currentPosition.cubeOwner !== "none"
+    : false;
 
   return (
     <div className="flex flex-col gap-3 w-full bg-surface @md:p-6 p-4 text-sm @md:text-base min-h-full">
@@ -205,6 +227,17 @@ export default function ResultsSidePanel({
         </>
       )}
 
+      {!isConfirmed && (
+        <CubeDecisionButtons
+          isCubePosition={isCubePosition}
+          cubeDecisions={cubeDecisions}
+          setCubeDecision={setCubeDecision}
+          cubeDecision={cubeDecision}
+          userColor={userColor}
+          isRedouble={isRedouble}
+        />
+      )}
+
       {/* Buttons */}
       <div className="flex gap-2 mt-auto">
         {/* Edit Position */}
@@ -294,6 +327,17 @@ export default function ResultsSidePanel({
               </Button>
             )}
           </div>
+        )}
+
+        {!isConfirmed && !isEditing && isCubePosition && (
+          <Button
+            variant="confirm"
+            className="flex-1"
+            onClick={handleSubmitCubeDecision}
+            disabled={cubeDecision === null}
+          >
+            Submit
+          </Button>
         )}
       </div>
     </div>

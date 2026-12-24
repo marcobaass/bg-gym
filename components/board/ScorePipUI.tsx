@@ -38,9 +38,8 @@ export default function DoublingCube({
           x={x + POINT_WIDTH / 2}
           y={yWhite - POINT_WIDTH}
           textAnchor="middle"
-          fill="white"
           fontWeight="bold"
-          fontFamily="arial"
+          className="fill-fg"
         >
           <tspan
             x={x + POINT_WIDTH / 2}
@@ -69,9 +68,8 @@ export default function DoublingCube({
           x={x + POINT_WIDTH / 2}
           y={yBlack + POINT_WIDTH}
           textAnchor="middle"
-          fill="white"
           fontWeight="bold"
-          fontFamily="arial"
+          className="fill-fg"
         >
           <tspan
             x={x + POINT_WIDTH / 2}

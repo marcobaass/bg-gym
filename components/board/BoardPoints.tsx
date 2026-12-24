@@ -94,15 +94,13 @@ export default function BoardPoints({
 
               const vertices = `${X1},${Y1} ${X2},${Y2} ${X3},${Y1}`;
 
-              const color = i % 2 === 0 ? "#D9534F" : "#337AB7";
+              const pointClass = i % 2 === 0 ? "fill-point-a" : "fill-point-b";
 
               pointsToDraw.push(
                 <polygon
                   key={`P${i}`}
                   points={vertices}
-                  fill={color}
-                  stroke="black"
-                  strokeWidth="1"
+                  className={pointClass}
                 />,
               );
 
@@ -115,8 +113,8 @@ export default function BoardPoints({
                   x={X2}
                   y={labelY}
                   textAnchor="middle"
-                  fill="white"
                   fontSize="12"
+                  className="fill-fg-muted"
                 >
                   {labelText}
                 </text>,
@@ -137,10 +135,10 @@ export default function BoardPoints({
                   y="0"
                   width={svgWidth}
                   height={svgHeight}
-                  fill="#4E3524"
+                  className="fill-board-frame"
                 />
 
-                {/* UPDATED: Draw the Main playing surface (Light Wood) in two halves,
+                {/* Draw the Main playing surface (green) in two halves,
                     leaving a gap for the Bar to sit directly on the dark frame background.
                   */}
                 {/* Left Half */}
@@ -149,7 +147,7 @@ export default function BoardPoints({
                   y={FRAME_WIDTH}
                   width={HALF_BOARD_WIDTH}
                   height={BOARD_HEIGHT}
-                  fill="#E0C4A4"
+                  className="fill-board-felt"
                 />
                 {/* Right Half */}
                 <rect
@@ -157,7 +155,7 @@ export default function BoardPoints({
                   y={FRAME_WIDTH}
                   width={HALF_BOARD_WIDTH}
                   height={BOARD_HEIGHT}
-                  fill="#E0C4A4"
+                  className="fill-board-felt"
                 />
 
                 {/* The Bar (Dark Wood) - positioned correctly in the center */}
@@ -166,7 +164,7 @@ export default function BoardPoints({
                   y={FRAME_WIDTH}
                   width={BAR_WIDTH}
                   height={BOARD_HEIGHT}
-                  fill="#4E3524"
+                  className="fill-board-frame"
                 />
 
                 {pointsToDraw}

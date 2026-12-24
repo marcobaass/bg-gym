@@ -11,6 +11,7 @@ import {
   isValidPoint,
 } from "@/utils/move-utils";
 import React, { useState } from "react";
+import clsx from "clsx";
 
 type CalculatedDimensions = ReturnType<typeof calculateBoardDimensions>;
 
@@ -71,8 +72,16 @@ export default function BoardCheckers({
             cx={cx}
             cy={cy}
             r={CHECKER_RADIUS}
-            fill={point.owner === "White" ? "#FEEAA0" : "#444444"}
-            stroke={needsHighlight ? "#facc15" : "#000"}
+            className={clsx(
+              point.owner === "White"
+                ? "fill-checker-light"
+                : "fill-checker-dark",
+              needsHighlight
+                ? "stroke-highlight"
+                : point.owner === "White"
+                  ? "stroke-checker-light-rim"
+                  : "stroke-checker-dark-rim",
+            )}
             strokeWidth={needsHighlight ? "3" : "1"}
             onMouseEnter={isClickable ? () => setHoveredPoint(i) : undefined}
             onMouseLeave={isClickable ? () => setHoveredPoint(null) : undefined}
@@ -111,8 +120,14 @@ export default function BoardCheckers({
           cx={cx}
           cy={cy}
           r={CHECKER_RADIUS}
-          fill={isWhite ? "#FEEAA0" : "#444444"}
-          stroke={needsHighlight ? "#facc15" : "#000"}
+          className={clsx(
+            isWhite ? "fill-checker-light" : "fill-checker-dark",
+            needsHighlight
+              ? "stroke-highlight"
+              : isWhite
+                ? "stroke-checker-light-rim"
+                : "stroke-checker-dark-rim",
+          )}
           strokeWidth={needsHighlight ? "3" : "1"}
           onMouseEnter={
             isClickable ? () => setHoveredPoint(barPointIndex) : undefined

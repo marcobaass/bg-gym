@@ -46,12 +46,10 @@ export default function BornOffCheckers({
         x={x}
         y={y}
         rx={CHECKER_RADIUS * 0.15}
-        fill="#444444"
         width={width}
         height={height}
-        stroke="#000"
         strokeWidth="1"
-        className="drop-shadow-[2px_2px_1px]"
+        className="drop-shadow-[1px_1px_0px_black] fill-checker-dark stroke-checker-dark-rim"
       />,
     );
   }
@@ -68,12 +66,10 @@ export default function BornOffCheckers({
         x={x}
         y={y}
         rx={CHECKER_RADIUS * 0.15}
-        fill="#FEEAA0"
         width={width}
         height={height}
-        stroke="#000"
         strokeWidth="1"
-        className="drop-shadow-[2px_2px_1px]"
+        className="drop-shadow-[1px_1px_0px_black] fill-checker-light stroke-checker-light-rim"
       />,
     );
   }

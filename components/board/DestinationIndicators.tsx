@@ -75,10 +75,9 @@ export default function DestinationIndicators({
             width={RECT_WIDTH}
             height={RECT_HEIGHT}
             rx={4}
-            fill="#22c55e"
             stroke="#fff"
             strokeWidth="2"
-            className="cursor-pointer animate-pulse opacity-80 hover:opacity-100 transition-opacity"
+            className="cursor-pointer animate-pulse opacity-80 hover:opacity-100 transition-opacity fill-highlight"
             onClick={() => onDestinationClick(destination)}
           />
         ) : (
@@ -88,18 +87,16 @@ export default function DestinationIndicators({
               cx={cx}
               cy={cy}
               r={INDICATOR_RADIUS * 2}
-              fill="rgba(34, 197, 94, 0.2)"
-              className="cursor-pointer"
+              className="cursor-pointer fill-highlight/20"
               onClick={() => onDestinationClick(destination)}
             />
             <circle
               cx={cx}
               cy={cy}
               r={INDICATOR_RADIUS}
-              fill="#22c55e"
               stroke="#fff"
               strokeWidth="2"
-              className="cursor-pointer animate-pulse pointer-events-none"
+              className="cursor-pointer animate-pulse pointer-events-none fill-highlight"
             />
           </g>
         )}

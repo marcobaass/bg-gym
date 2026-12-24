@@ -44,8 +44,6 @@ export default function DoublingCube({
   return (
     <>
       <rect
-        fill="white"
-        stroke="black"
         strokeWidth="2"
         width={POINT_WIDTH}
         height={POINT_WIDTH}
@@ -53,17 +51,16 @@ export default function DoublingCube({
         y={y}
         rx={CHECKER_RADIUS * 0.5}
         ry={CHECKER_RADIUS * 0.5}
-        className="drop-shadow-[2px_2px_1px]"
+        className="drop-shadow-[1px_1px_0px_rgb(0_0_0/0.75)] fill-fg stroke-fg-muted"
       />
       <text
         x={x + POINT_WIDTH / 2}
         y={y + POINT_WIDTH / 2}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="black"
         fontSize={POINT_WIDTH * 0.6}
         fontWeight="bold"
-        fontFamily="arial"
+        className="fill-ground"
       >
         {cubeValue}
       </text>

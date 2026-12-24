@@ -24,12 +24,13 @@
   /* board */
   --color-board-frame: #3a2a1f;
   --color-board-felt: #2e4a40;
-  --color-point-a: #c8643b;
-  --color-point-b: #e2d3b0;
+  --color-point-a: #a34a2a;
+  --color-point-b: #a8926a;
   --color-checker-light: #f1e6cc;
   --color-checker-light-rim: #8c7a55;
   --color-checker-dark: #17191d;
   --color-checker-dark-rim: #6b7380;
+  --color-highlight: #22c55e; /* active checker and its destinations */
 }
 
 html,

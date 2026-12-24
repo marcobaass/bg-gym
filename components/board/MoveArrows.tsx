@@ -75,7 +75,7 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
         cy={cy}
         r={CHECKER_RADIUS - 2}
         fill="none"
-        stroke={isHitSpot ? "red" : "white"}
+        className={isHitSpot ? "stroke-bad" : "stroke-fg"}
         strokeWidth={4}
         strokeDasharray="7 3"
       />,
@@ -141,7 +141,7 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
         y1={cy}
         x2={lineEndX}
         y2={lineEndY}
-        stroke="green"
+        className="stroke-highlight"
         strokeWidth={ARROW_STROKE_WIDTH}
         markerEnd="url(#arrowhead)"
       />,
@@ -162,7 +162,7 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
           refY="3"
           orient="auto"
         >
-          <path d="M0,0 L6,3 L0,6 Z" fill="green" />
+          <path d="M0,0 L6,3 L0,6 Z" className="fill-highlight" />
         </marker>
       </defs>
       {ghosts}

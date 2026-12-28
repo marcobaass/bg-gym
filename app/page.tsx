@@ -9,9 +9,6 @@ import {
 } from "@/utils/userLibrary";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import RatingDots from "@/components/stats/ratingDots";
-import LastPlayed from "@/components/stats/lastPlayed";
-import AccuracyRing from "@/components/stats/accuracyRing";
 import Login from "@/components/auth/Login";
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
@@ -21,6 +18,7 @@ import {
   getSessionHistory,
   canUserEditCategory,
 } from "@/utils/repository";
+import CategoryCard from "@/components/CategoryCard";
 
 function lastFinishedAtMs(
   sessionsByCategory: SessionsByCategory,
@@ -164,143 +162,87 @@ export default function Home() {
         <h2 className="text-lg font-bold">Positions</h2>
       </div>
 
-      {/* Default Category Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-white rounded-lg shadow-md p-4">
-        <h3 className="text-lg font-bold col-span-3">Default Categories</h3>
+      <section className="space-y-4">
+        <h2 className="text-[22px] font-semibold">Default Categories</h2>
+        {/* Default Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {defaultCategories.map((categories) => {
+            const categoryId = categories.category.id;
+            const sessions = sessionHistory[categoryId] ?? [];
+            const avgScore = getCategoryAverageScore(
+              sessionHistory,
+              categoryId,
+            );
 
-        {defaultCategories.map((categories) => {
-          const categoryId = categories.category.id;
-          const sessions = sessionHistory[categoryId] ?? [];
-          const avgScore =
-            getCategoryAverageScore(sessionHistory, categoryId) ?? 0;
+            return (
+              <CategoryCard
+                key={categoryId}
+                entry={categories}
+                sessions={sessions}
+                avgScore={avgScore}
+                canDelete={canUserEditCategory(
+                  user,
+                  categories.category.visibility || "system",
+                )}
+                onDelete={() => handleDeleteCategory(categoryId)}
+              />
+            );
+          })}
+        </div>
+      </section>
 
-          return (
-            <div
-              key={categoryId}
-              className="relative rounded-lg shadow-md p-4 mb-4 bg-sky-50"
-            >
-              <Link
-                href={`/board?categoryId=${categoryId}`}
-                className="block pr-7"
-              >
-                <h3 className="text-lg font-bold">
-                  {categories.category.name}
-                </h3>
-                <p className="text-gray-600">{avgScore.toFixed(1)} / 6</p>
-                <div className="flex">
-                  <div className="grid items-center justify-between">
-                    <p className="text-gray-600">avg. last 10</p>
-                    {/* dots component for avg. last 10 */}
-                    <RatingDots rating={sessions} />
-                  </div>
-                  <AccuracyRing score={avgScore} />
-                </div>
+      <section className="space-y-4">
+        <h2 className="text-[22px] font-semibold">Your Categories</h2>
+        {/* Filter categories */}
 
-                <div className="flex items-center justify-between">
-                  <p className="text-gray-600">
-                    {categories.positions.length} positions
-                  </p>
-                  {/* last played component */}
-                  <LastPlayed lastPlayed={sessions[0]?.finishedAt ?? null} />
-                </div>
-              </Link>
-              {canUserEditCategory(
-                user,
-                categories.category.visibility || "system",
-              ) && (
-                <button
-                  type="button"
-                  onClick={() => handleDeleteCategory(categoryId)}
-                  className="absolute top-3 right-3 inline-flex items-center justify-center text-white hover:bg-red-700 w-5 h-5 text-xs cursor-pointer bg-red-500 rounded-sm"
-                  aria-label={`Delete category ${categories.category.name}`}
-                >
-                  X
-                </button>
-              )}
+        <select
+          className="border border-gray-300 px-2 py-1 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:outline-none transition duration-150 ease-in-out mb-4 focus:ring-indigo-500 focus:border-indigo-500"
+          value={selectedCategory ?? "default"}
+          onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+            setSelectedCategory(e.target.value)
+          }
+        >
+          <option value="default">Default</option>
+          <option value="weakest">Weakest first</option>
+          <option value="longest">Longest untrained</option>
+          <option value="recently">Recently trained</option>
+          <option value="most">Most positions</option>
+        </select>
+
+        {/* Show the filtered/sorted categories */}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {yourCategories.map((categories) => {
+            const categoryId = categories.category.id;
+            const sessions = sessionHistory[categoryId] ?? [];
+            const avgScore = getCategoryAverageScore(
+              sessionHistory,
+              categoryId,
+            );
+
+            return (
+              <CategoryCard
+                key={categoryId}
+                entry={categories}
+                sessions={sessions}
+                avgScore={avgScore}
+                canDelete={true}
+                onDelete={() => handleDeleteCategory(categoryId)}
+              />
+            );
+          })}
+
+          {/* save position card */}
+          <Link href="/parser">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 cursor-pointer">
+              <div className="rounded-lg shadow-md p-4 bg-green-50">
+                <h3 className="text-lg font-bold">+</h3>
+                <p className="text-gray-600">Save positions</p>
+              </div>
             </div>
-          );
-        })}
-      </div>
-
-      {/* Filter categories */}
-      <select
-        className="border border-gray-300 px-2 py-1 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:outline-none transition duration-150 ease-in-out mb-4 focus:ring-indigo-500 focus:border-indigo-500"
-        value={selectedCategory ?? "default"}
-        onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-          setSelectedCategory(e.target.value)
-        }
-      >
-        <option value="default">Default</option>
-        <option value="weakest">Weakest first</option>
-        <option value="longest">Longest untrained</option>
-        <option value="recently">Recently trained</option>
-        <option value="most">Most positions</option>
-      </select>
-
-      {/* Show the filtered/sorted categories */}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-white rounded-lg shadow-md p-4">
-        <h3 className="text-lg font-bold col-span-3">Your Categories</h3>
-
-        {yourCategories.map((categories) => {
-          const categoryId = categories.category.id;
-          const sessions = sessionHistory[categoryId] ?? [];
-          const avgScore =
-            getCategoryAverageScore(sessionHistory, categoryId) ?? 0;
-
-          return (
-            <div
-              key={categoryId}
-              className="relative rounded-lg shadow-md p-4 mb-4 bg-sky-50"
-            >
-              <Link
-                href={`/board?categoryId=${categoryId}`}
-                className="block pr-7"
-              >
-                <h3 className="text-lg font-bold">
-                  {categories.category.name}
-                </h3>
-                <p className="text-gray-600">{avgScore.toFixed(1)} / 6</p>
-                <div className="flex">
-                  <div className="grid items-center justify-between">
-                    <p className="text-gray-600">avg. last 10</p>
-                    {/* dots component for avg. last 10 */}
-                    <RatingDots rating={sessions} />
-                  </div>
-                  <AccuracyRing score={avgScore} />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <p className="text-gray-600">
-                    {categories.positions.length} positions
-                  </p>
-                  {/* last played component */}
-                  <LastPlayed lastPlayed={sessions[0]?.finishedAt ?? null} />
-                </div>
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => handleDeleteCategory(categoryId)}
-                className="absolute top-3 right-3 inline-flex items-center justify-center text-white hover:bg-red-700 w-5 h-5 text-xs cursor-pointer bg-red-500 rounded-sm"
-                aria-label={`Delete category ${categories.category.name}`}
-              >
-                X
-              </button>
-            </div>
-          );
-        })}
-
-        {/* save position card */}
-        <Link href="/parser">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 cursor-pointer">
-            <div className="rounded-lg shadow-md p-4 bg-green-50">
-              <h3 className="text-lg font-bold">+</h3>
-              <p className="text-gray-600">Save positions</p>
-            </div>
-          </div>
-        </Link>
-      </div>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

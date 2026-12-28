@@ -345,6 +345,19 @@ function hasAnyLegalMoves(position: Position, dice: number[]): boolean {
   return false;
 }
 
+export function isHit(position: Position | null, to: number): boolean {
+  const destination = position?.points[to];
+  if (!destination || to > 23 || to < 0) return false;
+
+  const player = position?.playerToPlay;
+
+  const owner = destination.owner;
+  const count = destination.count;
+
+  if (owner !== player && count === 1) return true;
+  return false;
+}
+
 /**
  * Apply a move to a position
  */
@@ -393,10 +406,7 @@ export function applyMove(
     updatedPosition.points = updatedPosition.points.map((point, index) => {
       if (index === to) {
         // Check if this is an opponent's blot (single checker)
-        const isOpponentBlot =
-          point.owner !== null &&
-          point.owner !== checkerOwner &&
-          point.count === 1;
+        const isOpponentBlot = isHit(position, to);
 
         // If hitting a blot, send opponent's checker to the bar
         if (isOpponentBlot) {

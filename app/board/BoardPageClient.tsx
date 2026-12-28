@@ -14,6 +14,7 @@ import {
   applyMove,
   getAvailableMoves,
   getNumberOfPlayableDice,
+  isHit,
   isValidPoint,
 } from "@/utils/move-utils";
 import { uiReducer, INITIAL_UI_STATE, diceFromRoll } from "@/utils/uiReducer";
@@ -106,6 +107,9 @@ export default function BoardPageClient() {
   } else {
     arrowPairs = [];
   }
+
+  const destinations = [...new Set(arrowPairs.map((pair) => pair[1]))];
+  const hitPoints = destinations.filter((to) => isHit(current, to));
 
   //User data from Supabase
   useEffect(() => {
@@ -448,6 +452,7 @@ export default function BoardPageClient() {
             onCheckerClick={handleCheckerClick}
             onDestinationClick={handleDestinationClick}
             arrowPairs={arrowPairs}
+            hitPoints={hitPoints}
           />
           {(current?.analysisType === "Cube" ||
             current?.analysisType === "Move") && (

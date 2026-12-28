@@ -19,6 +19,7 @@ type Props = {
   onDestinationClick: (destinationPoint: number) => void;
   remainingDice: number[];
   arrowPairs: number[][];
+  hitPoints: number[];
 };
 
 export default function BoardRenderer({
@@ -29,6 +30,7 @@ export default function BoardRenderer({
   onCheckerClick,
   onDestinationClick,
   arrowPairs,
+  hitPoints,
 }: Props) {
   if (!positionData) {
     return <div>No position data available</div>;
@@ -69,7 +71,11 @@ export default function BoardRenderer({
           boardConfig={BOARD_CONFIG}
           calculatedDimensions={calculatedDimensions}
         />
-        <MoveArrows arrowPairs={arrowPairs} positionData={positionData} />
+        <MoveArrows
+          arrowPairs={arrowPairs}
+          hitPoints={hitPoints}
+          positionData={positionData}
+        />
         <DoublingCube
           positionData={positionData}
           boardConfig={BOARD_CONFIG}

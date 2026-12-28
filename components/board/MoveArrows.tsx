@@ -10,6 +10,7 @@ import { BAR_POINT_BLACK, BAR_POINT_WHITE } from "@/utils/move-utils";
 
 type Props = {
   arrowPairs: number[][];
+  hitPoints: number[];
   positionData: Position | null;
 };
 
@@ -23,7 +24,11 @@ const MARKER_UNIT_PX = (MARKER_SIZE * ARROW_STROKE_WIDTH) / MARKER_VIEWBOX_SIZE;
 // Distance from the line end to the tip, in board pixels
 const ARROW_SHORTEN_BY = (ARROW_TIP_X - ARROW_REF_X) * MARKER_UNIT_PX;
 
-export default function MoveArrows({ arrowPairs, positionData }: Props) {
+export default function MoveArrows({
+  arrowPairs,
+  hitPoints,
+  positionData,
+}: Props) {
   if (!positionData) return null;
   const {
     CHECKER_RADIUS,
@@ -66,8 +71,6 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
       cy = getCheckerY(from, stackIndex);
     }
 
-    const isHitSpot = arrowPairs.some((otherPair) => otherPair[1] === from);
-
     ghosts.push(
       <circle
         key={`ghost-${from}-${alreadyDrawn}`}
@@ -75,7 +78,7 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
         cy={cy}
         r={CHECKER_RADIUS - 2}
         fill="none"
-        className={isHitSpot ? "stroke-bad" : "stroke-fg"}
+        className={"stroke-fg"}
         strokeWidth={4}
         strokeDasharray="7 3"
       />,
@@ -166,6 +169,18 @@ export default function MoveArrows({ arrowPairs, positionData }: Props) {
         </marker>
       </defs>
       {ghosts}
+      {hitPoints.map((hit) => (
+        <circle
+          key={`hit-${hit}`}
+          cx={getPointX(hit)}
+          cy={getCheckerY(hit, 0)}
+          r={CHECKER_RADIUS - 2}
+          fill="none"
+          className={"stroke-bad"}
+          strokeWidth={4}
+          strokeDasharray="7 3"
+        />
+      ))}
       {arrows}
     </>
   );

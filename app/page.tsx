@@ -19,6 +19,7 @@ import {
   canUserEditCategory,
 } from "@/utils/repository";
 import CategoryCard from "@/components/CategoryCard";
+import Select from "@/components/ui/Select";
 
 function lastFinishedAtMs(
   sessionsByCategory: SessionsByCategory,
@@ -150,16 +151,19 @@ export default function Home() {
   return (
     <div className="p-4 max-w-7xl mx-auto space-y-4 mt-10">
       <Login />
-      <h1 className="text-2xl font-bold">Welcome to the Backgammon Gym</h1>
 
       {/* Dropdown for positions per session */}
 
-      <div className="flex items-center justify-start gap-2">
-        <h2 className="text-lg font-bold">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-[28px] font-semibold">
           Pick a category and start training
-        </h2>
-        <PositionsPerSessionSelect />
-        <h2 className="text-lg font-bold">Positions</h2>
+        </h1>
+        <label className="flex items-center gap-2.5 md:w-72">
+          <span className="shrink-0 text-sm text-fg-muted">
+            Positions per session
+          </span>
+          <PositionsPerSessionSelect />
+        </label>
       </div>
 
       <section className="space-y-4">
@@ -192,22 +196,25 @@ export default function Home() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-[22px] font-semibold">Your Categories</h2>
-        {/* Filter categories */}
-
-        <select
-          className="border border-gray-300 px-2 py-1 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:outline-none transition duration-150 ease-in-out mb-4 focus:ring-indigo-500 focus:border-indigo-500"
-          value={selectedCategory ?? "default"}
-          onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-            setSelectedCategory(e.target.value)
-          }
-        >
-          <option value="default">Default</option>
-          <option value="weakest">Weakest first</option>
-          <option value="longest">Longest untrained</option>
-          <option value="recently">Recently trained</option>
-          <option value="most">Most positions</option>
-        </select>
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <h2 className="text-[22px] font-semibold">Your Categories</h2>
+          {/* Filter categories */}
+          <label className="flex items-center gap-2.5 md:w-72">
+            <span className="shrink-0 text-sm text-fg-muted">Sort by</span>
+            <Select
+              value={selectedCategory ?? "default"}
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                setSelectedCategory(e.target.value)
+              }
+            >
+              <option value="default">Default</option>
+              <option value="weakest">Weakest first</option>
+              <option value="longest">Longest untrained</option>
+              <option value="recently">Recently trained</option>
+              <option value="most">Most positions</option>
+            </Select>
+          </label>
+        </div>
 
         {/* Show the filtered/sorted categories */}
 
@@ -233,13 +240,14 @@ export default function Home() {
           })}
 
           {/* save position card */}
-          <Link href="/parser">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 cursor-pointer">
-              <div className="rounded-lg shadow-md p-4 bg-green-50">
-                <h3 className="text-lg font-bold">+</h3>
-                <p className="text-gray-600">Save positions</p>
-              </div>
-            </div>
+          <Link
+            href="/parser"
+            className="flex min-h-18 items-center justify-center gap-2.5 rounded-2xl border border-dashed border-fg-disabled font-medium hover:border-fg-muted"
+          >
+            <span className="text-[22px] text-accent" aria-hidden="true">
+              +
+            </span>
+            Save positions
           </Link>
         </div>
       </section>

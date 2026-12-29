@@ -9,7 +9,6 @@ import {
 } from "@/utils/userLibrary";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import Login from "@/components/auth/Login";
 import { createClient } from "@/utils/supabase/client";
 import { User } from "@supabase/supabase-js";
 import {
@@ -20,6 +19,7 @@ import {
 } from "@/utils/repository";
 import CategoryCard from "@/components/CategoryCard";
 import Select from "@/components/ui/Select";
+import Header from "@/components/Header";
 
 function lastFinishedAtMs(
   sessionsByCategory: SessionsByCategory,
@@ -149,108 +149,107 @@ export default function Home() {
   };
 
   return (
-    <div className="p-4 max-w-7xl mx-auto space-y-4 mt-10">
-      <Login />
-
-      {/* Dropdown for positions per session */}
-
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <h1 className="text-[28px] font-semibold">
-          Pick a category and start training
-        </h1>
-        <label className="flex items-center gap-2.5 md:w-72">
-          <span className="shrink-0 text-sm text-fg-muted">
-            Positions per session
-          </span>
-          <PositionsPerSessionSelect />
-        </label>
-      </div>
-
-      <section className="space-y-4">
-        <h2 className="text-[22px] font-semibold">Default Categories</h2>
-        {/* Default Category Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {defaultCategories.map((categories) => {
-            const categoryId = categories.category.id;
-            const sessions = sessionHistory[categoryId] ?? [];
-            const avgScore = getCategoryAverageScore(
-              sessionHistory,
-              categoryId,
-            );
-
-            return (
-              <CategoryCard
-                key={categoryId}
-                entry={categories}
-                sessions={sessions}
-                avgScore={avgScore}
-                canDelete={canUserEditCategory(
-                  user,
-                  categories.category.visibility || "system",
-                )}
-                onDelete={() => handleDeleteCategory(categoryId)}
-              />
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="space-y-4">
+    <>
+      <Header />
+      <div className="p-4 max-w-7xl mx-auto space-y-4 mt-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <h2 className="text-[22px] font-semibold">Your Categories</h2>
-          {/* Filter categories */}
+          <h1 className="text-[28px] font-semibold">
+            Pick a category and start training
+          </h1>
           <label className="flex items-center gap-2.5 md:w-72">
-            <span className="shrink-0 text-sm text-fg-muted">Sort by</span>
-            <Select
-              value={selectedCategory ?? "default"}
-              onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                setSelectedCategory(e.target.value)
-              }
-            >
-              <option value="default">Default</option>
-              <option value="weakest">Weakest first</option>
-              <option value="longest">Longest untrained</option>
-              <option value="recently">Recently trained</option>
-              <option value="most">Most positions</option>
-            </Select>
+            <span className="shrink-0 text-sm text-fg-muted">
+              Positions per session
+            </span>
+            <PositionsPerSessionSelect />
           </label>
         </div>
 
-        {/* Show the filtered/sorted categories */}
+        <section className="space-y-4">
+          <h2 className="text-[22px] font-semibold">Default Categories</h2>
+          {/* Default Category Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {defaultCategories.map((categories) => {
+              const categoryId = categories.category.id;
+              const sessions = sessionHistory[categoryId] ?? [];
+              const avgScore = getCategoryAverageScore(
+                sessionHistory,
+                categoryId,
+              );
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {yourCategories.map((categories) => {
-            const categoryId = categories.category.id;
-            const sessions = sessionHistory[categoryId] ?? [];
-            const avgScore = getCategoryAverageScore(
-              sessionHistory,
-              categoryId,
-            );
+              return (
+                <CategoryCard
+                  key={categoryId}
+                  entry={categories}
+                  sessions={sessions}
+                  avgScore={avgScore}
+                  canDelete={canUserEditCategory(
+                    user,
+                    categories.category.visibility || "system",
+                  )}
+                  onDelete={() => handleDeleteCategory(categoryId)}
+                />
+              );
+            })}
+          </div>
+        </section>
 
-            return (
-              <CategoryCard
-                key={categoryId}
-                entry={categories}
-                sessions={sessions}
-                avgScore={avgScore}
-                canDelete={true}
-                onDelete={() => handleDeleteCategory(categoryId)}
-              />
-            );
-          })}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <h2 className="text-[22px] font-semibold">Your Categories</h2>
+            {/* Filter categories */}
+            <label className="flex items-center gap-2.5 md:w-72">
+              <span className="shrink-0 text-sm text-fg-muted">Sort by</span>
+              <Select
+                value={selectedCategory ?? "default"}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                  setSelectedCategory(e.target.value)
+                }
+              >
+                <option value="default">Default</option>
+                <option value="weakest">Weakest first</option>
+                <option value="longest">Longest untrained</option>
+                <option value="recently">Recently trained</option>
+                <option value="most">Most positions</option>
+              </Select>
+            </label>
+          </div>
 
-          {/* save position card */}
-          <Link
-            href="/parser"
-            className="flex min-h-18 items-center justify-center gap-2.5 rounded-2xl border border-dashed border-fg-disabled font-medium hover:border-fg-muted"
-          >
-            <span className="text-[22px] text-accent" aria-hidden="true">
-              +
-            </span>
-            Save positions
-          </Link>
-        </div>
-      </section>
-    </div>
+          {/* Show the filtered/sorted categories */}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {yourCategories.map((categories) => {
+              const categoryId = categories.category.id;
+              const sessions = sessionHistory[categoryId] ?? [];
+              const avgScore = getCategoryAverageScore(
+                sessionHistory,
+                categoryId,
+              );
+
+              return (
+                <CategoryCard
+                  key={categoryId}
+                  entry={categories}
+                  sessions={sessions}
+                  avgScore={avgScore}
+                  canDelete={true}
+                  onDelete={() => handleDeleteCategory(categoryId)}
+                />
+              );
+            })}
+
+            {/* save position card */}
+            <Link
+              href="/parser"
+              className="flex min-h-18 items-center justify-center gap-2.5 rounded-2xl border border-dashed border-fg-disabled font-medium hover:border-fg-muted"
+            >
+              <span className="text-[22px] text-accent" aria-hidden="true">
+                +
+              </span>
+              Save positions
+            </Link>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

@@ -16,6 +16,9 @@ import {
   insertPosition,
 } from "@/utils/repository";
 import { UserLibrary } from "@/types/board";
+import Select from "./ui/Select";
+import Input from "./ui/Input";
+import Button from "./ui/Button";
 
 const SENTINEL = "__CREATE_NEW_CATEGORY__";
 
@@ -234,74 +237,64 @@ export default function ParserInput() {
   };
 
   return (
-    <div className="flex justify-center p-4">
-      <div className="w-full max-w-sm bg-white p-6 rounded-xl shadow-md space-y-4 border border-indigo-100">
-        <div className="text-xl font-bold text-indigo-700 text-center">
-          Position Input
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <form onSubmit={handleSubmit}>
+        {/* Tabs */}
+        <div className="mb-4 flex rounded-[10px] border border-line bg-ground p-1 ">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => handleTabClick(tab.value)}
+                className={[
+                  "h-11 flex-1 cursor-pointer rounded-lg text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent",
+                  isActive
+                    ? "bg-raised text-fg"
+                    : "text-fg-muted hover:text-fg",
+                ].join(" ")}
+                aria-pressed={isActive}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
-        <form onSubmit={handleSubmit}>
-          {/* Tabs */}
-          <div className="mb-4 flex rounded-lg bg-indigo-50 p-1 ">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.value;
-              return (
-                <button
-                  key={tab.value}
-                  type="button"
-                  onClick={() => handleTabClick(tab.value)}
-                  className={[
-                    "flex-1 px-3 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer",
-                    isActive
-                      ? "bg-white text-indigo-700 shadow"
-                      : "text-indigo-600 hover:bg-indigo-100",
-                  ].join(" ")}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
 
-          <label htmlFor="xgidValue">
-            <span className="block mb-2 text-sm font-medium text-gray-700">
-              {activeTab === "Move"
-                ? "Move analysis XGID"
-                : "Cube analysis XGID"}
-            </span>
-          </label>
+        <label
+          htmlFor="xgidValue"
+          className="mb-1.5 block text-sm text-fg-muted"
+        >
+          {activeTab === "Move" ? "Move analysis XGID" : "Cube analysis XGID"}
+        </label>
 
-          <textarea
-            id="xgidValue"
-            rows={4}
-            value={xgidValue}
-            onChange={(e) => {
-              setXgidValue(e.target.value);
-              setError("");
-              setSuccess("");
-            }}
-            className={`
-                  w-full border border-gray-300 p-3 rounded-lg
-                  text-gray-900 placeholder-gray-400
-                  focus:ring-2 focus:outline-none
-                  transition duration-150 ease-in-out
-                  ${
-                    error
-                      ? "border-red-500 focus:ring-red-500 focus:border-red-500"
-                      : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
-                  }
+        <textarea
+          id="xgidValue"
+          rows={4}
+          value={xgidValue}
+          onChange={(e) => {
+            setXgidValue(e.target.value);
+            setError("");
+            setSuccess("");
+          }}
+          className={`
+                  mb-4 block w-full rounded-[10px] border bg-ground p-3 text-base text-fg placeholder:text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+                  ${error ? "border-bad" : "border-line"}
                 `}
-            placeholder="Paste XG Position here ..."
-          ></textarea>
+          placeholder="Paste XG Position here ..."
+        ></textarea>
 
-          {/* Dropdown for category selection */}
-          <label htmlFor="categorySelect">
-            <span className="block mb-2 text-sm font-medium text-gray-700">
-              Category
-            </span>
+        {/* Dropdown for category selection */}
+        <div className="mb-4 space-y-3">
+          <label
+            htmlFor="categorySelect"
+            className="mb-1.5 block text-sm text-fg-muted"
+          >
+            Category
           </label>
-          <select
+          <Select
             id="categorySelect"
-            className="w-full border border-gray-300 p-3 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:outline-none transition duration-150 ease-in-out mb-4 focus:ring-indigo-500 focus:border-indigo-500"
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
           >
@@ -313,30 +306,26 @@ export default function ParserInput() {
                 </option>
               );
             })}
-          </select>
+          </Select>
           {categoryId === SENTINEL && (
-            <input
+            <Input
               type="text"
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
-              className="w-full border border-gray-300 p-3 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:outline-none transition duration-150 ease-in-out mb-4 focus:ring-indigo-500 focus:border-indigo-500"
+              aria-label="New category name"
               placeholder="Enter new category name"
             />
           )}
+        </div>
 
-          {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
+        {error && <p className="mb-4 text-sm text-bad">{error}</p>}
 
-          {success && <p className="text-green-600 text-sm mt-2">{success}</p>}
+        {success && <p className="mb-4 text-sm text-ok">{success}</p>}
 
-          <button
-            type="submit"
-            className="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-150 shadow-md cursor-pointer"
-            disabled={!xgidValue.trim()}
-          >
-            Save analysis
-          </button>
-        </form>
-      </div>
+        <Button type="submit" className="w-full" disabled={!xgidValue.trim()}>
+          Save analysis
+        </Button>
+      </form>
     </div>
   );
 }

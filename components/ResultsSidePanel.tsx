@@ -9,6 +9,7 @@ import { useState } from "react";
 import Button from "@/components/ui/Button";
 import Select from "@/components/ui/Select";
 import CubeDecisionButtons from "@/components/board/trainer/CubeDecisionButtons";
+import FullscreenButton from "./FullscreenButton";
 
 type EditAction = "" | "move" | "delete";
 
@@ -120,13 +121,14 @@ export default function ResultsSidePanel({
   return (
     <div className="flex flex-col gap-3 w-full bg-surface @md:p-6 p-4 text-sm @md:text-base min-h-full">
       {/* Heading */}
-      <div className="flex items-baseline gap-2">
-        <h2 className="text-lg font-semibold">
-          Position {currentPositionIndex + 1} of {positionData.length}
-        </h2>
-        <p className="ml-auto font-mono text-fg-muted text-sm">
-          Score: {totalScore}
-        </p>
+      <div className="flex items-center gap-2 justify-between">
+        <div>
+          <h2 className="text-base @md:text-lg font-semibold">
+            Position {currentPositionIndex + 1} of {positionData.length}
+          </h2>
+          <p className="font-mono text-fg-muted text-sm">Score: {totalScore}</p>
+        </div>
+        <FullscreenButton />
       </div>
 
       {/* Progressbar */}

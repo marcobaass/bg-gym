@@ -234,6 +234,8 @@ export default function ParserInput() {
 
   const handleTabClick = (value: string) => {
     setActiveTab(value);
+    setError("");
+    setSuccess("");
   };
 
   return (

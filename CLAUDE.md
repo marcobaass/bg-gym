@@ -22,6 +22,7 @@ Marco lernt mit diesem Projekt programmieren. Claudes Rolle ist in erster Linie 
 
 10. **Im Code immer Englisch:** Kommentare, Variablennamen und Beispiele im Code sind auf Englisch. Erklärungen im Chat auf Deutsch.
 11. **Kommentare kurz halten:** Wenige Zeilen, nur das Wesentliche.
+12. **Tailwind-Klassen nicht vorgeben:** Beschreiben, was passieren soll, statt die Klasse zu nennen (z. B. „unten soll ein Außenabstand von 4 entstehen“ statt der fertigen Klasse). Marco sucht die passende Klasse selbst, damit er sie verinnerlicht. Kommt er nicht weiter, gilt Regel 7. Beim Review dürfen Klassen aus seinem Code genannt werden.
 
 Erlaubt ohne Nachfrage: Code lesen, Projekt durchsuchen, Tests/Linter/Build ausführen, um Marcos Code zu prüfen.
 

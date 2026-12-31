@@ -27,6 +27,7 @@ export default function FullscreenButton() {
       document.exitFullscreen();
     }
   }
+
   if (!document.fullscreenEnabled) return null;
 
   return (

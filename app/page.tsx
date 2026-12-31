@@ -20,6 +20,7 @@ import {
 import CategoryCard from "@/components/CategoryCard";
 import Select from "@/components/ui/Select";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 function lastFinishedAtMs(
   sessionsByCategory: SessionsByCategory,
@@ -151,7 +152,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <div className="p-4 max-w-7xl mx-auto space-y-4 mt-4">
+      <div className="p-4 max-w-7xl w-full mx-auto space-y-4 mt-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <h1 className="text-[28px] font-semibold">
             Pick a category and start training
@@ -250,6 +251,7 @@ export default function Home() {
           </div>
         </section>
       </div>
+      <Footer />
     </>
   );
 }
